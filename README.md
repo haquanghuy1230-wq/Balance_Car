@@ -13,7 +13,7 @@ Tham số được đọc và ghi lúc đang chạy qua SWD (ST-Link). Firmware 
 | Thành phần | Chi tiết |
 |---|---|
 | MCU | STM32F103C8T6, LQFP48, 72 MHz từ thạch anh ngoài (HSE ×9) |
-| Board | TODO: bổ sung (file `.ioc` ghi `board=custom`) |
+| Board | Blue Pill (STM32F103C8T6) |
 | Cảm biến góc | MPU6050, địa chỉ I2C 0x68 (AD0 = GND), ±2 g, ±500 °/s, DLPF 44/42 Hz, lấy mẫu 200 Hz |
 | Driver động cơ | 2 × DRV8871, chế độ slow decay, PWM 20 kHz |
 | Động cơ | GA25-370 12 V 130 rpm (theo `reports/`), có encoder. Mỗi vòng bánh khoảng 2008 (trái) và 2092 (phải) count, giải mã x4 |
