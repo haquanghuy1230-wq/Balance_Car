@@ -1,0 +1,53 @@
+#ifndef BALANCE_H
+#define BALANCE_H
+
+#include <stdint.h>
+
+/* Pure control logic (no HAL), so it can be unit-tested on a PC: see test/test_balance.c. */
+
+typedef enum {
+  BAL_DISARMED = 0,  /* motors coast; waits for an arm request with the car held upright */
+  BAL_ARMED    = 1,  /* PD controller drives the motors */
+  BAL_TRIPPED  = 2,  /* fell over, stalled or sensor error; motors coast until the arm request is cleared */
+} bal_state_t;
+
+typedef struct {
+  float kp;              /* duty per degree of error */
+  float kd;              /* duty per deg/s of pitch rate */
+  float setpoint_deg;    /* pitch at which the car balances (measured on the car) */
+  float arm_window_deg;  /* arming only allowed when |pitch - setpoint| is below this */
+  float trip_deg;        /* |pitch - setpoint| above this -> TRIPPED */
+  int32_t duty_limit;    /* output clamp, also clamped again in motor_set() */
+  int32_t deadband;      /* added to |duty| when non-zero, to get past motor static friction */
+  int32_t stall_duty;    /* |duty| at or above this ...                                */
+  int32_t stall_counts;  /* ... with at most this many encoder counts per step (both wheels) */
+  int32_t stall_steps;   /* ... for this many consecutive steps -> TRIPPED (motor stalled) */
+  /* speed loop (cascade): setpoint offset = -(kv * speed + ki * integral of speed), clamped to
+     +-sp_lim_deg. Moving forward -> target leans back -> the car brakes. */
+  float kv;              /* deg per (counts/s), speed = mean of both wheels, filtered */
+  float ki;              /* deg per count of travel (0 = only hold speed at zero) */
+  float sp_lim_deg;      /* max |setpoint offset| */
+  float kff;             /* back-EMF feedforward: duty per (counts/s) of filtered wheel speed, 0 = off */
+} bal_params_t;
+
+typedef struct {
+  bal_state_t state;
+  float err_deg;         /* pitch - (setpoint + sp_off) */
+  int32_t duty;          /* last output, + = drive both wheels forward */
+  int32_t stall_count;
+  float speed;           /* filtered wheel speed, counts/s, + = forward */
+  float travel;          /* integral of speed since arming, counts */
+  float sp_off_deg;      /* setpoint offset from the speed loop */
+  float rate_f;          /* pitch rate low-passed (~25 Hz) for the D term, deg/s */
+} bal_t;
+
+/* One control step (BAL_DT_S). pitch: + = tilted forward; rate: + = pitching forward.
+   wheel_counts: |left| + |right| encoder counts in the last step (stall check).
+   wheel_delta: left + right signed counts in the last step, + = forward (speed loop).
+   arm_request: 0/1 from the user; sensor_ok: 0 forces TRIPPED. Returns the duty to apply.
+   Arming and tripping use the plain setpoint, the PD uses setpoint + sp_off. */
+#define BAL_DT_S 0.005f
+int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
+                     int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok);
+
+#endif

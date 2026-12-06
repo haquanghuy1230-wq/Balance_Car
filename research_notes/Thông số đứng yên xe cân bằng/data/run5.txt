@@ -1,0 +1,63 @@
+logger mode=0 (done), 600 samples x 5 ms, setpoint 5.2 deg
+t=  -200 ms  pitch=   3.93  err=  -1.27  duty= +422  dL= +1 dR= +1  A
+t=  -150 ms  pitch=   6.88  err=   1.68  duty= +748  dL= +4 dR= +4  A
+t=  -100 ms  pitch=   8.70  err=   3.50  duty= +887  dL= +4 dR= +4  A
+t=   -50 ms  pitch=   9.73  err=   4.53  duty=+1027  dL= +6 dR= +5  A
+t=    +0 ms  pitch=  11.27  err=   6.07  duty=+1271  dL= +6 dR= +6  A  <- trigger (> 6 deg)
+t=   +50 ms  pitch=  12.77  err=   7.57  duty=+1372  dL= +7 dR= +8  A
+t=  +100 ms  pitch=  13.53  err=   8.33  duty=+1180  dL= +8 dR= +7  A
+t=  +150 ms  pitch=  12.36  err=   7.16  duty= +874  dL= +5 dR= +5  A
+t=  +200 ms  pitch=  10.50  err=   5.30  duty= +454  dL= +2 dR= +4  A
+t=  +250 ms  pitch=   8.36  err=   3.16  duty= +183  dL= +1 dR= +2  A
+t=  +300 ms  pitch=   6.21  err=   1.01  duty= -322  dL= -1 dR= -2  A
+t=  +350 ms  pitch=   3.80  err=  -1.40  duty= -761  dL= -3 dR= -3  A
+t=  +400 ms  pitch=   1.47  err=  -3.73  duty= -998  dL= -5 dR= -4  A
+t=  +450 ms  pitch=   0.54  err=  -4.66  duty= -997  dL= -6 dR= -6  A
+t=  +500 ms  pitch=  -1.39  err=  -6.59  duty=-1494  dL= -8 dR= -8  A
+t=  +550 ms  pitch=  -3.33  err=  -8.53  duty=-1624  dL= -8 dR= -8  A
+t=  +600 ms  pitch=  -4.79  err=  -9.99  duty=-1758  dL= -9 dR=-10  A
+t=  +650 ms  pitch=  -6.48  err= -11.68  duty=-1881  dL= -8 dR= -9  A
+t=  +700 ms  pitch=  -5.55  err= -10.75  duty= -674  dL= -6 dR= -6  A
+t=  +750 ms  pitch=   1.44  err=  -3.76  duty= +715  dL= +2 dR= +2  A
+t=  +800 ms  pitch=   8.20  err=   3.00  duty=+1360  dL= +6 dR= +6  A
+t=  +850 ms  pitch=  12.86  err=   7.66  duty=+1968  dL= +9 dR= +9  A
+t=  +900 ms  pitch=  16.40  err=  11.20  duty=+2160  dL=+12 dR=+11  A
+t=  +950 ms  pitch=  18.71  err=  13.51  duty=+2096  dL=+12 dR=+12  A
+t= +1000 ms  pitch=  17.45  err=  12.25  duty=+1515  dL=+10 dR=+10  A
+t= +1050 ms  pitch=  15.49  err=  10.29  duty=+1049  dL= +7 dR= +7  A
+t= +1100 ms  pitch=  12.08  err=   6.88  duty= +408  dL= +3 dR= +4  A
+t= +1150 ms  pitch=   8.23  err=   3.03  duty= -262  dL= +0 dR= +0  A
+t= +1200 ms  pitch=   4.86  err=  -0.34  duty= -711  dL= -2 dR= -2  A
+t= +1250 ms  pitch=   2.19  err=  -3.01  duty= -894  dL= -5 dR= -4  A
+t= +1300 ms  pitch=   0.13  err=  -5.07  duty=-1120  dL= -6 dR= -6  A
+t= +1350 ms  pitch=  -0.51  err=  -5.71  duty=-1159  dL= -7 dR= -6  A
+t= +1400 ms  pitch=  -3.40  err=  -8.60  duty=-1680  dL= -8 dR= -9  A
+t= +1450 ms  pitch=  -3.82  err=  -9.02  duty= -984  dL= -6 dR= -8  A
+t= +1500 ms  pitch=  -2.81  err=  -8.01  duty= -897  dL= -5 dR= -7  A
+t= +1550 ms  pitch=  -0.21  err=  -5.41  duty= -459  dL= -2 dR= -2  A
+t= +1600 ms  pitch=   2.13  err=  -3.07  duty= -351  dL= -2 dR= -2  A
+t= +1650 ms  pitch=   2.49  err=  -2.71  duty= -575  dL= -1 dR= -2  A
+t= +1700 ms  pitch=   2.35  err=  -2.85  duty= -542  dL= -2 dR= -2  A
+t= +1750 ms  pitch=   2.14  err=  -3.06  duty= -480  dL= -2 dR= -3  A
+t= +1800 ms  pitch=   2.54  err=  -2.66  duty= -382  dL= -1 dR= -2  A
+t= +1850 ms  pitch=   3.26  err=  -1.94  duty= -286  dL= -1 dR= +0  A
+t= +1900 ms  pitch=   3.78  err=  -1.42  duty= -266  dL= +0 dR= +0  A
+t= +1950 ms  pitch=   3.92  err=  -1.28  duty= -314  dL= +0 dR= +0  A
+t= +2000 ms  pitch=   3.74  err=  -1.46  duty= -350  dL= +0 dR= -1  A
+t= +2050 ms  pitch=   3.62  err=  -1.58  duty= -302  dL= -1 dR= -1  A
+t= +2100 ms  pitch=   3.77  err=  -1.43  duty= -287  dL= +0 dR= +0  A
+t= +2150 ms  pitch=   3.92  err=  -1.28  duty= -282  dL= +0 dR= +0  A
+t= +2200 ms  pitch=   4.00  err=  -1.20  duty= -281  dL= +0 dR= +0  A
+t= +2250 ms  pitch=   3.98  err=  -1.22  duty= -263  dL= -1 dR= +0  A
+t= +2300 ms  pitch=   4.04  err=  -1.16  duty= -267  dL= -1 dR= +0  A
+t= +2350 ms  pitch=   4.12  err=  -1.08  duty= -262  dL= +0 dR= +0  A
+t= +2400 ms  pitch=   4.06  err=  -1.14  duty= -265  dL= +0 dR= +0  A
+t= +2450 ms  pitch=   4.11  err=  -1.09  duty= -236  dL= +0 dR= +0  A
+t= +2500 ms  pitch=   4.22  err=  -0.98  duty= -219  dL= +0 dR= +0  A
+t= +2550 ms  pitch=   4.34  err=  -0.86  duty= -221  dL= +0 dR= +0  A
+t= +2600 ms  pitch=   4.32  err=  -0.88  duty= -255  dL= +0 dR= +0  A
+t= +2650 ms  pitch=   4.20  err=  -1.00  duty= -258  dL= +0 dR= +0  A
+t= +2700 ms  pitch=   4.11  err=  -1.09  duty= -256  dL= +0 dR= +0  A
+t= +2750 ms  pitch=   4.23  err=  -0.97  duty= -201  dL= -1 dR= -1  A
+|err| > 2 deg at -140 ms, max |err| 13.5 deg at +935 ms
+first wheel motion at -140 ms -> 0 ms after the 2 deg tilt (duty then +758, wheel dir L+3 R+3)
