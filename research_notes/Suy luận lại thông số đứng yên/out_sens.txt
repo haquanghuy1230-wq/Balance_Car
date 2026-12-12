@@ -1,0 +1,22 @@
+== sensitivity of kv window (kp 200, kd 12) to +-30 % parameter changes; base = refit nominal
+ base: kv_lo 0.00400 kv_hi 0.00675 T_onset 0.44
+ l        x0.7 : kv_lo 0.00400 kv_hi 0.00700 T_onset 0.42
+ l        x1.3 : kv_lo 0.00400 kv_hi 0.00625 T_onset 0.48
+ ts       x0.7 : kv_lo 0.00400 kv_hi 0.00650 T_onset 0.48
+ ts       x1.3 : kv_lo 0.00400 kv_hi 0.00675 T_onset 0.43
+ w0       x0.7 : kv_lo 0.00575 kv_hi 0.00825 T_onset 0.52
+ w0       x1.3 : kv_lo 0.00325 kv_hi 0.00575 T_onset 0.41
+ Jr       x0   : kv_lo 0.00400 kv_hi 0.00675 T_onset 0.43
+ Jr       x5   : kv_lo 0.00400 kv_hi 0.00650 T_onset 0.52
+ Jb_scale x0.7 : kv_lo 0.00400 kv_hi 0.00675 T_onset 0.43
+ Jb_scale x1.3 : kv_lo 0.00400 kv_hi 0.00650 T_onset 0.46
+ M        x0.7 : kv_lo 0.00400 kv_hi 0.00675 T_onset 0.43
+ M        x1.3 : kv_lo 0.00400 kv_hi 0.00650 T_onset 0.46
+ {'f_gyro': 1000, 'f_acc': 1000}: kv_lo 0.004 kv_hi 0.00675 T_onset 0.46
+ {'accel': False}              : kv_lo 0.004 kv_hi 0.0065 T_onset 0.44
+ {'h_imu': 0.0}                : kv_lo 0.004 kv_hi 0.00675 T_onset 0.45
+ {'h_imu': 0.15}               : kv_lo 0.004 kv_hi 0.0065 T_onset 0.44
+ {'cf_alpha': 0.99}            : kv_lo 0.004 kv_hi 0.007 T_onset 0.46
+ {'speed_alpha': 0.1}          : kv_lo 0.00425 kv_hi 0.00675 T_onset 0.69
+ {'speed_alpha': 0.5}          : kv_lo 0.004 kv_hi 0.0065 T_onset 0.27
+ {'rate_alpha': 1.0}           : kv_lo 0.004 kv_hi 0.0065 T_onset 0.47

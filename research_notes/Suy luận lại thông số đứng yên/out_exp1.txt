@@ -1,0 +1,17 @@
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+linear (no fric/backlash/quant/noise)    1    0.01      -5..    -1   0.60     0.0        -3     -39   +0.0.. +0.0
+quant+noise only, db0                    1    0.05     -24..   +26   1.00     0.2        +6     +22   -0.2.. +0.1
+quant+noise, db100, no friction          1    1.63    -300..  +293   0.38     2.3        -1      +7   -1.8.. +1.8
+friction 140/110, db100                  1    0.02    +119..  +160   0.46     0.0       +37    +375   -0.3.. -0.1
+friction, db100, no quant/noise          1    0.01    +139..  +143   0.50     0.0       +40    +396   -0.2.. -0.2
+friction, db50                           1    0.04    +273..  +327   1.50     0.0      +232   +2304   -1.4.. -1.1
+friction, db140                          1    0.40    -195..  +195   0.33     2.4        +1     +18   -0.5.. +0.5
+friction, db100, no coast at 0           1    0.03    +122..  +166   0.40     0.0       +41    +407   -0.3.. -0.1
+friction, db100, backlash 1 deg          1    0.36    -155..  +273   0.23     3.8       +52    +509   -0.7.. +0.0
+friction, db100, backlash 2 deg          1    0.58    -323..  +322   0.22     4.2        +2    +135   -0.7.. +0.7
+friction, db100, backlash 4 deg          1    1.21    -550..  +553   0.21     4.6       +15    +171   -1.5.. +1.3
+no friction, db0, backlash 2 deg         1    0.63    -238..  +225   0.21     4.2        -7     +14   -0.7.. +0.8
+friction, db100, lean_off +0.3           1    0.02    -356..  -307   1.50     0.0      -274   -2723   +1.3.. +1.6
+friction, db100, Jr 1e-4                 1    0.03    +121..  +174   0.21     0.0       +45    +424   -0.4.. -0.1
+friction 160/140, db100                  1    0.03    +235..  +283   1.50     0.0      +152   +1533   -0.9.. -0.7
+friction 100/80, db100                   1    0.22    -132..  +137   0.35     6.5        +0     +20   -0.3.. +0.3

@@ -25,8 +25,8 @@ Tham số được đọc và ghi lúc đang chạy qua SWD (ST-Link). Firmware 
 | Chân | Chức năng | Ghi chú |
 |---|---|---|
 | PB10 / PB11 | I2C2 SCL / SDA (400 kHz) | MPU6050 |
-| PA1 / PA0 | TIM2 CH2 / CH1, PWM | Động cơ trái: PA1 = IN1, PA0 = IN2 (sign +1) |
-| PB8 / PB9 | TIM4 CH3 / CH4, PWM | Động cơ phải: PB8 = IN1, PB9 = IN2 (sign −1) |
+| PA1 / PA0 | TIM2 CH2 / CH1, PWM | Động cơ phải: PA1 = IN1, PA0 = IN2 (sign −1) |
+| PB8 / PB9 | TIM4 CH3 / CH4, PWM | Động cơ trái: PB8 = IN1, PB9 = IN2 (sign +1) |
 | PA6 / PA7 | TIM3 encoder | Encoder trái (sign −1) |
 | PA8 / PA9 | TIM1 encoder | Encoder phải (sign +1) |
 | PB6 / PB7 | USART1 TX / RX, 115200 baud | `printf` |

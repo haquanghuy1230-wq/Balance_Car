@@ -1,0 +1,40 @@
+linear (refit nominal): maxRe zeta_bal T_bal | Kv_tot window via kv (kff fixed) | box worst, frac | gain range
+ T0 run40 kd14 kv.0053                     -1.14  0.47  0.54 | Kv_tot 0.80-1.36 |   0.49 0.95
+ T1 kd18 kv.0018 kff.8 ki.0005             -0.26  0.52  0.61 | Kv_tot 0.88-1.48 |   0.81 0.98
+ T2 = T1 + speed alpha .1                  -0.26  0.41  1.03 | Kv_tot 0.88-1.44 |   1.06 0.92
+ T3 kd18 kv.0055 kff0 ki.0005 (no split)   -0.30  0.62  0.65 | Kv_tot 0.88-1.48 |   0.30 0.75
+
+===== plant N
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+T0 run40 kd14 kv.0053                    1    1.17    -435..  +451   0.31     2.6        +5     +67   -1.1.. +1.1
+T1 kd18 kv.0018 kff.8 ki.0005            1    0.99    -492..  +479   0.22     4.0        -6     -41   -0.3.. +0.4
+T2 = T1 + speed alpha .1                 1    0.78    -354..  +353   0.29     3.1        -1      +3   -0.2.. +0.2
+T3 kd18 kv.0055 kff0 ki.0005 (no split)   1    0.95    -482..  +485   0.22     4.3        +7     +37   -1.2.. +1.1
+
+===== plant N, setpoint error +0.2
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+T0 run40 kd14 kv.0053                    1    1.31    -624..  +317   0.31     3.0      -205   -3997   -0.1.. +2.2
+T1 kd18 kv.0018 kff.8 ki.0005            1    0.98    -481..  +489   0.22     4.0        -3    -406   -0.2.. +0.6
+T2 = T1 + speed alpha .1                 1    0.77    -350..  +350   0.29     3.0        -2    -413   +0.0.. +0.4
+T3 kd18 kv.0055 kff0 ki.0005 (no split)   1    0.93    -472..  +479   0.21     4.0        -2    -414   -0.9.. +1.3
+
+===== plant N, tilt 8
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+T0 run40 kd14 kv.0053                    1    1.25    -540..  +442   0.31     2.9       -13    +653   -1.1.. +1.8
+T1 kd18 kv.0018 kff.8 ki.0005            1    0.98    -469..  +487   0.22     4.2       +13     +20   -0.4.. +0.3
+T2 = T1 + speed alpha .1                 1    0.86    -332..  +388   0.29     2.6       +23     +15   -0.2.. +0.2
+T3 kd18 kv.0055 kff0 ki.0005 (no split)   0  144.80      +0..    +0   0.80     0.0      +366  +10900   -5.0.. +5.0
+
+===== plant N, tilt 12
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+T0 run40 kd14 kv.0053                    0  119.83      +0..    +0   0.80     0.0      +523  +10298   -5.0.. +5.0
+T1 kd18 kv.0018 kff.8 ki.0005            1    0.96    -479..  +464   0.22     4.0       -13      -4   -0.3.. +0.4
+T2 = T1 + speed alpha .1                 1    1.02    -343..  +383   0.29     1.2        +3     -16   -0.2.. +0.3
+T3 kd18 kv.0055 kff0 ki.0005 (no split)   0  112.16      +0..    +0   0.80     0.0      +422  +10090   -5.0.. +5.0
+
+===== H1 overcomp (no backlash)
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+T0 run40 kd14 kv.0053                    1    0.45    -166..  +168   0.36     4.4        +0      +9   -0.6.. +0.6
+T1 kd18 kv.0018 kff.8 ki.0005            1    0.38    -149..  +147   0.36     4.8        -2      -1   -0.2.. +0.2
+T2 = T1 + speed alpha .1                 1    0.42    -135..  +138   0.53     5.6        -0      -3   -0.1.. +0.1
+T3 kd18 kv.0055 kff0 ki.0005 (no split)   1    0.28    -133..  +134   0.33     7.5        +1      +2   -0.4.. +0.4

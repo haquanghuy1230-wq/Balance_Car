@@ -41,6 +41,7 @@
 #define PRINT_PERIOD_MS 20   /* 50 lines/s, ~2.3 KB/s at 115200 baud */
 #define LOOP_PERIOD_MS  5    /* control loop 200 Hz, matches MPU sample rate */
 #define CAL_SAMPLES     400  /* 400 x 5 ms = 2 s gyro calibration, car must stay still */
+#define GYRO_SETTLE_MS  1000 /* gyro settle time after mpu6050_init, before calibration */
 #define GYRO_LSB_DPS    65.5f
 #define CF_ALPHA        0.997f /* tau ~1.7 s: wheel acceleration pulls the accel angle, 0.5 s was too short (report 2026-12-06) */
 #define RAD2DEG         57.29578f
@@ -84,11 +85,12 @@ volatile float pitch_deg;        /* complementary filter output */
    Hand-measured ~2008 (L) / ~2092 (R) counts per wheel revolution (x4 decoding). */
 encoder_t enc_left  = { .htim = &htim3, .sign = -1 };
 encoder_t enc_right = { .htim = &htim1, .sign = +1 };
-/* Wiring verified on the car with the encoders (100 % for 1 s each):
-   left wheel  = TIM2: CH2 (PA1) = IN1, CH1 (PA0) = IN2, IN1 high -> forward  -> sign +1
-   right wheel = TIM4: CH3 (PB8) = IN1, CH4 (PB9) = IN2, IN1 high -> backward -> sign -1 */
-motor_t mot_left  = { .htim = &htim2, .ch_in1 = TIM_CHANNEL_2, .ch_in2 = TIM_CHANNEL_1, .sign = +1 };
-motor_t mot_right = { .htim = &htim4, .ch_in1 = TIM_CHANNEL_3, .ch_in2 = TIM_CHANNEL_4, .sign = -1 };
+/* Wiring after the 2026-12-12 rewiring (wheels-up test, 300 duty, encoders unchanged):
+   left wheel  = TIM4: CH3 (PB8) = IN1, CH4 (PB9) = IN2, IN1 high -> forward  -> sign +1
+   right wheel = TIM2: CH2 (PA1) = IN1, CH1 (PA0) = IN2, IN1 high -> backward -> sign -1
+   (before 2026-12-12 the left wheel was on TIM2 and the right wheel on TIM4) */
+motor_t mot_left  = { .htim = &htim4, .ch_in1 = TIM_CHANNEL_3, .ch_in2 = TIM_CHANNEL_4, .sign = +1 };
+motor_t mot_right = { .htim = &htim2, .ch_in1 = TIM_CHANNEL_2, .ch_in2 = TIM_CHANNEL_1, .sign = -1 };
 
 /* Step 4 test, driven only over SWD: write test_left / test_right (duty), then test_ms (> 0).
    Motors run for test_ms and stop by themselves. Nothing moves after power-up or reset. */
@@ -102,11 +104,15 @@ volatile uint32_t reset_flags;     /* RCC_CSR at boot: bit26 PIN, 27 POR, 28 SW,
 volatile uint32_t loop_cycles_max;  /* worst 5 ms control step, CPU cycles (72 per us) */
 volatile uint32_t print_cycles_max; /* worst printf block, CPU cycles */
 volatile int32_t bal_arm;
-/* ground-tuned 2026-12-06: PD only (run 23) stands still, rests at err ~+0.3 deg.
-   The speed loop (kv 0.001 / ki 0.0005, run 22) and kff 0.2-0.5 (runs 18-20) caused slow
-   1-2 s back-and-forth swings, so they are off by default */
-volatile bal_params_t bal_p = { .kp = 150, .kd = 12, .setpoint_deg = 3.2f,
-                                .kv = 0, .ki = 0, .sp_lim_deg = 3, .kff = 0,
+/* ground-tuned 2026-12-12 without cable support (runs 31-49, research_notes/.../data):
+   - total speed gain kp*kv + kff must beat the motor's ~0.77 duty per counts/s (back-EMF,
+     wheels-up), else the car runs away (runs 31-35); kff carries most of it so the sp_lim
+     clamp cannot take the braking away at speed (runs 42a/43 fell that way)
+   - kv-only above ~0.0055 at kp 200 oscillates at ~0.4 s (runs 37-39); kd 18 chatters at 8 Hz (run 46)
+   - balance point ~0.6 deg, but shifts with where the car stands (floor), so ki holds position:
+     run 49 stopped after ~4.5 cm and stood still +-4 mm. Remaining: ~+-1 deg gearbox-backlash jitter */
+volatile bal_params_t bal_p = { .kp = 200, .kd = 14, .setpoint_deg = 0.65f,
+                                .kv = 0.0022f, .ki = 0.0015f, .sp_lim_deg = 5, .kff = 0.8f,
                                 .arm_window_deg = 8, .trip_deg = 25, .duty_limit = MOTOR_DUTY_MAX,
                                 /* deadband 100: wheels-up log showed no motion below ~|100| duty */
                                 .deadband = 100,
@@ -264,6 +270,9 @@ int main(void)
 
   /* LED on (active low) = calibrating, keep the car still */
   HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
+  /* gyro output still settles after the init (2026-12-12: bias came out ~30 LSB off the
+     steady reading = 0.45 deg/s), so wait before averaging */
+  HAL_Delay(GYRO_SETTLE_MS);
   float bias[3] = {0};
   if (mpu6050_gyro_bias(&hi2c2, CAL_SAMPLES, LOOP_PERIOD_MS, bias) != HAL_OK)
     printf("# gyro calibration failed, bias = 0\r\n");
