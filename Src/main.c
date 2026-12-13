@@ -119,7 +119,10 @@ volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
                                 /* deadband 100: wheels-up log showed no motion below ~|100| duty */
                                 .deadband = 100,
                                 /* stall: >= 30 % duty with <= 1 count per 5 ms for 0.5 s -> TRIPPED */
-                                .stall_duty = 1080, .stall_counts = 1, .stall_steps = 100 };
+                                .stall_duty = 1080, .stall_counts = 1, .stall_steps = 100,
+                                /* filters (were #defines, now RAM-tunable for jitter tests):
+                                   rate 25 Hz IIR; speed tau ~20 ms (0.05 added lag in the 1-2 s swing band) */
+                                .rate_alpha = 0.44f, .speed_alpha = 0.2f };
 bal_t bal = { .state = BAL_DISARMED };
 
 /* 8 s ring logger at the control rate, commanded over SWD with log_start:

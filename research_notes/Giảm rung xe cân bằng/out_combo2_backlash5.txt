@@ -1,0 +1,9 @@
+=== plant backlash5
+baseline                       sd 0.645    +0%  |duty|  376  flips/s  5.7  alive 1.00
+rate raw                       sd 0.542   -16%  |duty|  329  flips/s  5.8  alive 1.00
+rate 40 Hz (a.56)              sd 0.632    -2%  |duty|  368  flips/s  5.6  alive 1.00
+speed_alpha .1                 sd 0.509   -21%  |duty|  273  flips/s  3.7  alive 1.00
+rate raw + a.1                 sd 0.325   -50%  |duty|  209  flips/s  5.0  alive 1.00
+rate 40 Hz + a.1               sd 0.503   -22%  |duty|  270  flips/s  3.7  alive 1.00
+rate raw + a.1 + tanh w100     sd 0.289   -55%  |duty|  169  flips/s  6.1  alive 1.00
+a.1 + db80                     sd 0.364   -44%  |duty|  213  flips/s  3.8  alive 1.00

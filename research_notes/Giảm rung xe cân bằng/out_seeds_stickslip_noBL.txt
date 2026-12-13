@@ -1,0 +1,13 @@
+=== plant stickslip_noBL: mean (sd) over 4 seeds, current gains
+case                           pitch_sd(deg)    |duty| mean   sign flips/s  alive
+baseline step db100            0.421 (0.004)    +0%     218        3.0       1.00
+tanh w100                      0.368 (0.007)   -13%     161        1.2       1.00
+tanh w150                      0.411 (0.004)    -2%     187        0.6       1.00
+ramp w200                      0.414 (0.002)    -2%     183        1.1       1.00
+step db80                      0.309 (0.097)   -26%     181        0.4       1.00
+rate raw (alpha 1)             0.424 (0.002)    +1%     221        3.0       1.00
+speed_alpha .1                 0.490 (0.001)   +16%     231        2.1       1.00
+play 4c                        0.527 (0.002)   +25%     242        3.2       1.00
+tanh w100 + a.1                0.474 (0.001)   +13%     217        1.2       1.00
+kd 18 (ref)                    0.364 (0.001)   -14%     203        2.1       1.00
+F1 5.69 + kd 13.7 (=base?)     0.413 (0.004)    -2%     216        3.5       1.00

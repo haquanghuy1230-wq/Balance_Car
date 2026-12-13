@@ -28,6 +28,8 @@ typedef struct {
   float ki;              /* deg per count of travel (0 = only hold speed at zero) */
   float sp_lim_deg;      /* max |setpoint offset| */
   float kff;             /* back-EMF feedforward: duty per (counts/s) of filtered wheel speed, 0 = off */
+  float rate_alpha;      /* D-term low-pass per step, 1 = raw gyro (MPU DLPF still filters), 0.44 = 25 Hz */
+  float speed_alpha;     /* wheel-speed low-pass per step, 0.2 = tau ~20 ms */
 } bal_params_t;
 
 typedef struct {

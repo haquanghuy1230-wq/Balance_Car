@@ -1,0 +1,6 @@
+run54: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.948; rms rate_f 16.3 dps vs dpitch/dt 16.6
+run55: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.945; rms rate_f 14.4 dps vs dpitch/dt 14.8
+run56: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.938; rms rate_f 9.3 dps vs dpitch/dt 9.6
+run57: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.926; rms rate_f 13.2 dps vs dpitch/dt 13.7
+run58: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.928; rms rate_f 11.0 dps vs dpitch/dt 11.3
+run59: max|sp_off recon - log| 0.00 deg; corr(rate_f recon, dpitch/dt) 0.936; rms rate_f 11.7 dps vs dpitch/dt 11.9

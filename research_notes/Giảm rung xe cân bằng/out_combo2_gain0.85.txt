@@ -1,0 +1,9 @@
+=== plant gain0.85
+baseline                       sd 0.276    +0%  |duty|  232  flips/s  6.6  alive 1.00
+rate raw                       sd 0.234   -15%  |duty|  210  flips/s  5.6  alive 1.00
+rate 40 Hz (a.56)              sd 0.272    -1%  |duty|  229  flips/s  5.2  alive 1.00
+speed_alpha .1                 sd 0.225   -19%  |duty|  185  flips/s  2.3  alive 1.00
+rate raw + a.1                 sd 0.216   -22%  |duty|  183  flips/s  2.0  alive 1.00
+rate 40 Hz + a.1               sd 0.207   -25%  |duty|  181  flips/s  1.7  alive 1.00
+rate raw + a.1 + tanh w100     sd 0.339   +23%  |duty|  237  flips/s  2.6  alive 1.00
+a.1 + db80                     sd 0.426   +55%  |duty|  300  flips/s  0.2  alive 1.00

@@ -1,0 +1,9 @@
+=== plant N
+baseline                       sd 0.348    +0%  |duty|  254  flips/s  6.4  alive 1.00
+rate raw                       sd 0.257   -26%  |duty|  215  flips/s  7.4  alive 1.00
+rate 40 Hz (a.56)              sd 0.356    +2%  |duty|  256  flips/s  5.9  alive 1.00
+speed_alpha .1                 sd 0.290   -17%  |duty|  201  flips/s  3.5  alive 1.00
+rate raw + a.1                 sd 0.196   -44%  |duty|  165  flips/s  4.1  alive 1.00
+rate 40 Hz + a.1               sd 0.285   -18%  |duty|  198  flips/s  3.5  alive 1.00
+rate raw + a.1 + tanh w100     sd 0.297   -15%  |duty|  137  flips/s  4.0  alive 1.00
+a.1 + db80                     sd 0.323    -7%  |duty|  192  flips/s  3.0  alive 1.00

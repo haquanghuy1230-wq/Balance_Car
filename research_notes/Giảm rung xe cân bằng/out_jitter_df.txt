@@ -1,0 +1,74 @@
+Linear loop (plant N, no friction/backlash) + relay db*sign(u). Limit cycle: f, amplitude of u (duty) and of pitch (deg, fundamental).
+Linear oscillatory modes listed as s = sigma +- j w (sigma > 0 = linearly unstable). Pitch sd of a sinusoid = amp/sqrt(2).
+
+--- extra duty delay 0 ms ---
+CURRENT kd16 kv.0020   | modes: -4.9+-j11.7 (1.86 Hz), -129.3+-j113.4 (18.05 Hz) | db100: f 2.73 Hz (T 0.367 s) u-amp 208 pitch-amp 0.83 deg
+kd 14                  | modes: -3.8+-j12.7 (2.02 Hz), -134.0+-j105.2 (16.74 Hz) | db100: f 2.61 Hz (T 0.384 s) u-amp 335 pitch-amp 1.19 deg
+kd 17                  | modes: -5.4+-j11.1 (1.77 Hz), -127.0+-j117.3 (18.66 Hz) | db100: f 2.80 Hz (T 0.357 s) u-amp 166 pitch-amp 0.71 deg
+kd 18                  | modes: -5.9+-j10.5 (1.68 Hz), -124.9+-j121.0 (19.25 Hz) | db100: f 2.88 Hz (T 0.347 s) u-amp 132 pitch-amp 0.62 deg
+kd 20                  | modes: -6.8+-j9.2 (1.46 Hz), -120.8+-j127.9 (20.36 Hz) | db100: f 3.06 Hz (T 0.327 s) u-amp 83 pitch-amp 0.48 deg
+kp 170                 | modes: -5.2+-j9.4 (1.50 Hz), -128.6+-j114.6 (18.24 Hz) | db100: f 2.53 Hz (T 0.395 s) u-amp 185 pitch-amp 0.82 deg
+kp 230                 | modes: -4.4+-j13.5 (2.15 Hz), -129.9+-j112.2 (17.86 Hz) | db100: f 2.90 Hz (T 0.345 s) u-amp 240 pitch-amp 0.87 deg
+kff 0.6                | modes: -9.3+-j9.4 (1.50 Hz), -125.3+-j118.6 (18.88 Hz) | db100: f 3.54 Hz (T 0.282 s) u-amp 52 pitch-amp 0.36 deg
+kff 0.7                | modes: -7.1+-j10.6 (1.69 Hz), -127.3+-j116.0 (18.46 Hz) | db100: f 3.06 Hz (T 0.326 s) u-amp 108 pitch-amp 0.54 deg
+kff 0.9                | modes: -2.8+-j12.6 (2.01 Hz), -131.2+-j110.9 (17.65 Hz) | db100: f 2.47 Hz (T 0.404 s) u-amp 443 pitch-amp 1.52 deg
+kff 1.0                | modes: -0.8+-j13.4 (2.14 Hz), -133.0+-j108.4 (17.26 Hz) | db100: f 2.27 Hz (T 0.441 s) u-amp 1757 pitch-amp 5.31 deg
+kv 0.0018              | modes: -5.8+-j11.3 (1.79 Hz), -128.5+-j114.4 (18.21 Hz) | db100: f 2.85 Hz (T 0.351 s) u-amp 160 pitch-amp 0.69 deg
+kv 0.0022              | modes: -4.0+-j12.1 (1.92 Hz), -130.0+-j112.4 (17.89 Hz) | db100: f 2.62 Hz (T 0.382 s) u-amp 274 pitch-amp 1.03 deg
+kd14 kv.0022 (r54)     | modes: -2.9+-j13.0 (2.07 Hz), -134.8+-j104.1 (16.57 Hz) | db100: f 2.51 Hz (T 0.399 s) u-amp 467 pitch-amp 1.57 deg
+kd16 kv.0022 (r55)     | modes: -4.0+-j12.1 (1.92 Hz), -130.0+-j112.4 (17.89 Hz) | db100: f 2.62 Hz (T 0.382 s) u-amp 274 pitch-amp 1.03 deg
+   deadband scan (CURRENT): db 50: T 0.367 s pitch-amp 0.42 | db 70: T 0.367 s pitch-amp 0.58 | db 100: T 0.367 s pitch-amp 0.83 | db 130: T 0.367 s pitch-amp 1.08
+
+--- extra duty delay 15 ms ---
+CURRENT kd16 kv.0020   | modes: -2.3+-j10.5 (1.67 Hz), -59.4+-j108.7 (17.30 Hz), -171.3+-j258.3 (41.10 Hz) | db100: f 2.06 Hz (T 0.485 s) u-amp 453 pitch-amp 1.73 deg
+kd 14                  | modes: -1.3+-j11.0 (1.75 Hz), -67.9+-j109.6 (17.44 Hz), -168.2+-j243.5 (38.75 Hz) | db100: f 1.95 Hz (T 0.513 s) u-amp 941 pitch-amp 3.28 deg
+kd 17                  | modes: -2.8+-j10.2 (1.62 Hz), -55.6+-j108.4 (17.25 Hz), -172.2+-j265.3 (42.23 Hz) | db100: f 2.13 Hz (T 0.470 s) u-amp 338 pitch-amp 1.36 deg
+kd 18                  | modes: -3.3+-j9.8 (1.56 Hz), -52.2+-j108.1 (17.20 Hz), -172.6+-j272.2 (43.32 Hz) | db100: f 2.20 Hz (T 0.454 s) u-amp 260 pitch-amp 1.11 deg
+kd 20                  | modes: -4.2+-j8.9 (1.41 Hz), -45.9+-j107.6 (17.12 Hz), -172.2+-j285.4 (45.42 Hz) | db100: f 2.37 Hz (T 0.422 s) u-amp 158 pitch-amp 0.78 deg; f 19.34 Hz (T 0.052 s) u-amp 32 pitch-amp 0.05 deg
+kp 170                 | modes: -2.6+-j8.6 (1.37 Hz), -57.8+-j108.2 (17.22 Hz), -172.8+-j262.6 (41.79 Hz) | db100: f 1.89 Hz (T 0.529 s) u-amp 375 pitch-amp 1.57 deg
+kp 230                 | modes: -1.9+-j12.0 (1.91 Hz), -61.0+-j109.3 (17.39 Hz), -169.7+-j254.1 (40.45 Hz) | db100: f 2.20 Hz (T 0.455 s) u-amp 593 pitch-amp 2.07 deg
+kff 0.6                | modes: -6.6+-j9.3 (1.48 Hz), -52.1+-j105.0 (16.71 Hz), -177.6+-j277.6 (44.18 Hz) | db100: f 2.76 Hz (T 0.363 s) u-amp 95 pitch-amp 0.55 deg; f 19.29 Hz (T 0.052 s) u-amp 23 pitch-amp 0.05 deg
+kff 0.7                | modes: -4.4+-j9.9 (1.57 Hz), -55.7+-j106.8 (16.99 Hz), -174.9+-j267.5 (42.58 Hz) | db100: f 2.35 Hz (T 0.425 s) u-amp 197 pitch-amp 0.89 deg
+kff 0.9                | modes: -0.5+-j11.0 (1.75 Hz), -63.1+-j110.8 (17.63 Hz), -167.2+-j249.7 (39.74 Hz) | db100: f 1.84 Hz (T 0.545 s) u-amp 2346 pitch-amp 7.81 deg
+kff 1.0                | modes: +1.1+-j11.4 (1.82 Hz), -67.0+-j113.0 (17.98 Hz), -162.7+-j241.7 (38.46 Hz) | db100: no relay limit cycle
+kv 0.0018              | modes: -3.1+-j10.2 (1.63 Hz), -57.9+-j107.9 (17.18 Hz), -172.8+-j261.9 (41.68 Hz) | db100: f 2.17 Hz (T 0.461 s) u-amp 315 pitch-amp 1.28 deg
+kv 0.0022              | modes: -1.6+-j10.7 (1.70 Hz), -60.9+-j109.5 (17.43 Hz), -169.7+-j254.8 (40.55 Hz) | db100: f 1.97 Hz (T 0.508 s) u-amp 706 pitch-amp 2.54 deg
+kd14 kv.0022 (r54)     | modes: -0.6+-j11.2 (1.78 Hz), -69.7+-j110.5 (17.59 Hz), -166.1+-j240.1 (38.21 Hz) | db100: f 1.87 Hz (T 0.536 s) u-amp 2185 pitch-amp 7.25 deg
+kd16 kv.0022 (r55)     | modes: -1.6+-j10.7 (1.70 Hz), -60.9+-j109.5 (17.43 Hz), -169.7+-j254.8 (40.55 Hz) | db100: f 1.97 Hz (T 0.508 s) u-amp 706 pitch-amp 2.54 deg
+   deadband scan (CURRENT): db 50: T 0.485 s pitch-amp 0.86 | db 70: T 0.485 s pitch-amp 1.21 | db 100: T 0.485 s pitch-amp 1.73 | db 130: T 0.485 s pitch-amp 2.25
+
+--- extra duty delay 25 ms ---
+CURRENT kd16 kv.0020   | modes: -1.1+-j9.7 (1.54 Hz), -39.5+-j93.3 (14.84 Hz), -105.1+-j226.5 (36.05 Hz) | db100: f 1.72 Hz (T 0.580 s) u-amp 974 pitch-amp 3.58 deg; f 16.68 Hz (T 0.060 s) u-amp 18 pitch-amp 0.06 deg
+kd 14                  | modes: -0.2+-j10.0 (1.59 Hz), -44.9+-j96.9 (15.43 Hz), -116.1+-j212.4 (33.80 Hz) | db100: f 1.62 Hz (T 0.617 s) u-amp 5930 pitch-amp 20.16 deg; f 18.50 Hz (T 0.054 s) u-amp 13 pitch-amp 0.05 deg
+kd 17                  | modes: -1.5+-j9.4 (1.50 Hz), -37.0+-j91.8 (14.61 Hz), -99.5+-j231.4 (36.82 Hz) | db100: f 1.78 Hz (T 0.563 s) u-amp 646 pitch-amp 2.48 deg; f 16.04 Hz (T 0.062 s) u-amp 22 pitch-amp 0.07 deg
+kd 18                  | modes: -1.9+-j9.2 (1.46 Hz), -34.7+-j90.6 (14.41 Hz), -94.2+-j235.0 (37.41 Hz) | db100: f 1.84 Hz (T 0.543 s) u-amp 459 pitch-amp 1.85 deg; f 15.53 Hz (T 0.064 s) u-amp 27 pitch-amp 0.07 deg
+kd 20                  | modes: -2.8+-j8.5 (1.35 Hz), -30.4+-j88.4 (14.08 Hz), -85.0+-j240.1 (38.21 Hz) | db100: f 1.99 Hz (T 0.502 s) u-amp 257 pitch-amp 1.17 deg; f 14.80 Hz (T 0.068 s) u-amp 38 pitch-amp 0.08 deg
+kp 170                 | modes: -1.3+-j8.0 (1.27 Hz), -38.4+-j92.3 (14.68 Hz), -102.3+-j229.2 (36.47 Hz) | db100: f 1.55 Hz (T 0.644 s) u-amp 735 pitch-amp 2.91 deg; f 16.34 Hz (T 0.061 s) u-amp 20 pitch-amp 0.06 deg
+kp 230                 | modes: -0.7+-j11.0 (1.75 Hz), -40.5+-j94.3 (15.01 Hz), -107.8+-j223.5 (35.57 Hz) | db100: f 1.85 Hz (T 0.540 s) u-amp 1714 pitch-amp 5.79 deg; f 17.05 Hz (T 0.059 s) u-amp 17 pitch-amp 0.06 deg
+kff 0.6                | modes: -5.1+-j8.9 (1.41 Hz), -35.3+-j87.4 (13.90 Hz), -92.0+-j236.7 (37.68 Hz) | db100: f 2.34 Hz (T 0.428 s) u-amp 141 pitch-amp 0.74 deg; f 14.75 Hz (T 0.068 s) u-amp 27 pitch-amp 0.07 deg
+kff 0.7                | modes: -3.0+-j9.2 (1.47 Hz), -37.5+-j90.2 (14.36 Hz), -98.5+-j232.5 (37.00 Hz) | db100: f 1.98 Hz (T 0.504 s) u-amp 309 pitch-amp 1.33 deg; f 15.63 Hz (T 0.064 s) u-amp 22 pitch-amp 0.07 deg
+kff 0.9                | modes: +0.5+-j10.1 (1.60 Hz), -41.4+-j96.5 (15.37 Hz), -111.1+-j218.7 (34.80 Hz) | db100: f 17.89 Hz (T 0.056 s) u-amp 16 pitch-amp 0.05 deg
+kff 1.0                | modes: +1.8+-j10.3 (1.64 Hz), -43.1+-j100.1 (15.92 Hz), -115.8+-j209.4 (33.33 Hz) | db100: f 19.20 Hz (T 0.052 s) u-amp 15 pitch-amp 0.05 deg
+kv 0.0018              | modes: -1.8+-j9.5 (1.51 Hz), -38.7+-j92.0 (14.65 Hz), -102.5+-j229.2 (36.47 Hz) | db100: f 1.82 Hz (T 0.550 s) u-amp 563 pitch-amp 2.19 deg; f 16.24 Hz (T 0.062 s) u-amp 20 pitch-amp 0.06 deg
+kv 0.0022              | modes: -0.4+-j9.8 (1.56 Hz), -40.3+-j94.6 (15.05 Hz), -107.6+-j223.6 (35.59 Hz) | db100: f 1.64 Hz (T 0.611 s) u-amp 2633 pitch-amp 9.15 deg; f 17.15 Hz (T 0.058 s) u-amp 17 pitch-amp 0.06 deg
+kd14 kv.0022 (r54)     | modes: +0.4+-j10.1 (1.61 Hz), -45.7+-j98.5 (15.67 Hz), -117.9+-j208.2 (33.13 Hz) | db100: f 19.12 Hz (T 0.052 s) u-amp 12 pitch-amp 0.05 deg
+kd16 kv.0022 (r55)     | modes: -0.4+-j9.8 (1.56 Hz), -40.3+-j94.6 (15.05 Hz), -107.6+-j223.6 (35.59 Hz) | db100: f 1.64 Hz (T 0.611 s) u-amp 2633 pitch-amp 9.15 deg; f 17.15 Hz (T 0.058 s) u-amp 17 pitch-amp 0.06 deg
+   deadband scan (CURRENT): db 50: T 0.580 s pitch-amp 1.79; T 0.060 s pitch-amp 0.03 | db 70: T 0.580 s pitch-amp 2.50; T 0.060 s pitch-amp 0.04 | db 100: T 0.580 s pitch-amp 3.58; T 0.060 s pitch-amp 0.06 | db 130: T 0.580 s pitch-amp 4.65; T 0.060 s pitch-amp 0.08
+
+--- extra duty delay 30 ms ---
+CURRENT kd16 kv.0020   | modes: -0.6+-j9.3 (1.47 Hz), -33.5+-j86.7 (13.80 Hz), -81.7+-j208.8 (33.23 Hz) | db100: f 1.57 Hz (T 0.636 s) u-amp 1872 pitch-amp 6.73 deg; f 15.15 Hz (T 0.066 s) u-amp 20 pitch-amp 0.07 deg
+kd 14                  | modes: +0.2+-j9.5 (1.52 Hz), -37.5+-j90.7 (14.44 Hz), -96.2+-j201.0 (31.99 Hz), -126.3+-j299.2 (47.62 Hz) | db100: f 16.68 Hz (T 0.060 s) u-amp 15 pitch-amp 0.06 deg
+kd 17                  | modes: -1.0+-j9.1 (1.45 Hz), -31.6+-j85.1 (13.54 Hz), -76.0+-j210.9 (33.56 Hz) | db100: f 1.63 Hz (T 0.615 s) u-amp 1009 pitch-amp 3.78 deg; f 14.56 Hz (T 0.069 s) u-amp 24 pitch-amp 0.07 deg
+kd 18                  | modes: -1.4+-j8.9 (1.41 Hz), -29.7+-j83.7 (13.31 Hz), -71.2+-j212.4 (33.81 Hz) | db100: f 1.68 Hz (T 0.593 s) u-amp 655 pitch-amp 2.57 deg; f 14.08 Hz (T 0.071 s) u-amp 28 pitch-amp 0.08 deg
+kd 20                  | modes: -2.1+-j8.3 (1.32 Hz), -26.1+-j81.2 (12.93 Hz), -63.4+-j214.5 (34.14 Hz) | db100: f 1.82 Hz (T 0.549 s) u-amp 340 pitch-amp 1.48 deg; f 13.36 Hz (T 0.075 s) u-amp 39 pitch-amp 0.09 deg
+kp 170                 | modes: -0.8+-j7.7 (1.23 Hz), -32.7+-j85.6 (13.63 Hz), -78.9+-j209.8 (33.39 Hz) | db100: f 1.40 Hz (T 0.713 s) u-amp 1219 pitch-amp 4.68 deg; f 14.83 Hz (T 0.067 s) u-amp 22 pitch-amp 0.07 deg
+kp 230                 | modes: -0.2+-j10.5 (1.68 Hz), -34.3+-j87.9 (13.98 Hz), -84.7+-j207.6 (33.04 Hz) | db100: f 1.70 Hz (T 0.588 s) u-amp 7402 pitch-amp 24.60 deg; f 15.49 Hz (T 0.065 s) u-amp 19 pitch-amp 0.07 deg
+kff 0.6                | modes: -4.5+-j8.6 (1.37 Hz), -30.6+-j80.5 (12.82 Hz), -69.4+-j212.5 (33.81 Hz) | db100: f 2.15 Hz (T 0.464 s) u-amp 171 pitch-amp 0.87 deg; f 13.32 Hz (T 0.075 s) u-amp 27 pitch-amp 0.08 deg
+kff 0.7                | modes: -2.4+-j8.9 (1.41 Hz), -32.1+-j83.5 (13.30 Hz), -75.0+-j211.0 (33.58 Hz) | db100: f 1.82 Hz (T 0.549 s) u-amp 399 pitch-amp 1.67 deg; f 14.18 Hz (T 0.071 s) u-amp 23 pitch-amp 0.08 deg
+kff 0.9                | modes: +0.9+-j9.6 (1.53 Hz), -34.6+-j90.0 (14.33 Hz), -89.5+-j205.3 (32.67 Hz) | db100: f 16.18 Hz (T 0.062 s) u-amp 19 pitch-amp 0.06 deg
+kff 1.0                | modes: +2.2+-j9.8 (1.57 Hz), -35.4+-j93.5 (14.88 Hz), -98.0+-j199.5 (31.75 Hz), -118.2+-j297.5 (47.35 Hz) | db100: f 17.20 Hz (T 0.058 s) u-amp 19 pitch-amp 0.06 deg
+kv 0.0018              | modes: -1.3+-j9.1 (1.45 Hz), -33.0+-j85.4 (13.60 Hz), -78.9+-j209.8 (33.39 Hz) | db100: f 1.67 Hz (T 0.600 s) u-amp 818 pitch-amp 3.11 deg; f 14.75 Hz (T 0.068 s) u-amp 21 pitch-amp 0.07 deg
+kv 0.0022              | modes: +0.1+-j9.4 (1.50 Hz), -34.0+-j88.0 (14.01 Hz), -84.7+-j207.6 (33.04 Hz) | db100: f 15.56 Hz (T 0.064 s) u-amp 19 pitch-amp 0.07 deg
+kd14 kv.0022 (r54)     | modes: +0.8+-j9.6 (1.53 Hz), -37.9+-j92.3 (14.69 Hz), -99.8+-j198.2 (31.54 Hz), -121.1+-j297.1 (47.29 Hz) | db100: f 17.15 Hz (T 0.058 s) u-amp 16 pitch-amp 0.06 deg
+kd16 kv.0022 (r55)     | modes: +0.1+-j9.4 (1.50 Hz), -34.0+-j88.0 (14.01 Hz), -84.7+-j207.6 (33.04 Hz) | db100: f 15.56 Hz (T 0.064 s) u-amp 19 pitch-amp 0.07 deg
+   deadband scan (CURRENT): db 50: T 0.636 s pitch-amp 3.36; T 0.066 s pitch-amp 0.03 | db 70: T 0.636 s pitch-amp 4.71; T 0.066 s pitch-amp 0.05 | db 100: T 0.636 s pitch-amp 6.73; T 0.066 s pitch-amp 0.07 | db 130: T 0.636 s pitch-amp 8.74; T 0.066 s pitch-amp 0.09

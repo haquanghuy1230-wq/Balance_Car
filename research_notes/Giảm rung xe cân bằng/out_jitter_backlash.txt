@@ -1,0 +1,63 @@
+
+######## l = 0.085 m: alpha_w'' = 212*th - 4.39*th''  (rad) ########
+run54: rms enc 20.0 cnt, rms dyn 23.4 cnt, corr 0.893, best scale enc/dyn 0.76, best lag -25 ms (corr 0.989); rms(enc-dyn) 10.6 cnt; mean(enc-dyn | v>+100) +8.8, (| v<-100) -10.5 cnt
+    enc cnt:  -13.0  -24.4  -28.1  -24.4  -14.5   -0.4   12.8   21.5   25.6   24.6   17.4    3.5
+    dyn cnt:   -0.2  -18.9  -28.7  -30.9  -28.3  -14.6    5.4   17.5   23.6   26.7   28.2   21.8
+    enc-dyn:  -12.8   -5.5    0.6    6.6   13.8   14.2    7.4    4.0    2.0   -2.1  -10.9  -18.3
+   duty/100:   -2.8   -0.4    2.8    4.7    6.0    3.7    2.5    1.7   -1.7   -3.7   -6.6   -5.5
+run55: rms enc 14.8 cnt, rms dyn 17.0 cnt, corr 0.803, best scale enc/dyn 0.70, best lag -30 ms (corr 0.976); rms(enc-dyn) 10.2 cnt; mean(enc-dyn | v>+100) +9.0, (| v<-100) -10.1 cnt
+    enc cnt:  -10.8  -20.2  -21.3  -16.0   -6.8    4.4   12.6   16.7   17.9   15.9   11.1    1.9
+    dyn cnt:    4.3  -13.5  -22.6  -24.9  -21.2   -7.5    6.4   13.3   16.6   17.2   18.7   18.2
+    enc-dyn:  -15.1   -6.7    1.3    8.8   14.3   11.9    6.2    3.4    1.4   -1.3   -7.6  -16.3
+   duty/100:   -2.1    1.8    3.6    5.2    4.6    2.2    1.4    0.0   -1.9   -3.3   -5.3   -6.0
+run56: rms enc 10.0 cnt, rms dyn 10.4 cnt, corr 0.812, best scale enc/dyn 0.78, best lag -25 ms (corr 0.968); rms(enc-dyn) 6.3 cnt; mean(enc-dyn | v>+100) +9.0, (| v<-100) -5.9 cnt
+    enc cnt:   -5.8   -8.6   -9.9   -9.3   -6.9   -2.7    4.2   10.8   12.8   10.2    4.8   -1.1
+    dyn cnt:   -2.5   -5.8   -7.7   -8.0   -8.3   -8.6   -4.5    4.5   11.8   13.6   10.2    3.6
+    enc-dyn:   -3.3   -2.8   -2.2   -1.2    1.4    5.9    8.7    6.3    1.0   -3.4   -5.4   -4.7
+   duty/100:   -1.5   -0.9    0.4    1.0    2.1    2.8    1.7   -0.7   -2.1   -2.5   -2.3   -1.6
+run57: rms enc 16.4 cnt, rms dyn 16.4 cnt, corr 0.803, best scale enc/dyn 0.80, best lag -30 ms (corr 0.970); rms(enc-dyn) 10.3 cnt; mean(enc-dyn | v>+100) +7.6, (| v<-100) -10.1 cnt
+    enc cnt:  -13.5  -23.4  -23.2  -18.3   -8.7    4.2   13.4   18.0   19.9   17.9   12.2    1.1
+    dyn cnt:    3.6  -15.1  -20.5  -21.3  -20.6   -8.0    6.1   11.7   14.8   15.8   17.5   17.7
+    enc-dyn:  -17.1   -8.3   -2.7    3.0   11.9   12.2    7.3    6.3    5.1    2.1   -5.3  -16.7
+   duty/100:   -1.9    1.7    2.6    4.7    5.2    2.3    1.8    0.9   -1.7   -3.1   -5.4   -6.0
+run58: rms enc 11.4 cnt, rms dyn 12.3 cnt, corr 0.797, best scale enc/dyn 0.74, best lag -30 ms (corr 0.974); rms(enc-dyn) 7.6 cnt; mean(enc-dyn | v>+100) +5.9, (| v<-100) -8.8 cnt
+    enc cnt:   -8.8  -17.5  -17.3  -12.4   -5.0    2.4    8.1   12.1   13.8   12.7    9.3    2.5
+    dyn cnt:    6.0  -10.9  -18.7  -18.6  -13.2   -4.7    2.5    7.7   10.5   11.4   12.4   13.8
+    enc-dyn:  -14.8   -6.5    1.5    6.3    8.2    7.1    5.6    4.4    3.3    1.4   -3.1  -11.3
+   duty/100:   -1.9    2.3    3.2    3.5    3.0    2.3    1.8    1.0   -1.3   -2.4   -4.0   -5.5
+run59: rms enc 13.9 cnt, rms dyn 14.2 cnt, corr 0.824, best scale enc/dyn 0.81, best lag -25 ms (corr 0.965); rms(enc-dyn) 8.4 cnt; mean(enc-dyn | v>+100) +6.3, (| v<-100) -8.6 cnt
+    enc cnt:  -11.5  -20.1  -19.2  -13.8   -6.1    3.2   10.3   14.4   16.2   15.1   10.3    1.6
+    dyn cnt:    2.7  -14.4  -19.7  -18.3  -14.7   -5.3    4.4    9.6   12.2   13.6   14.9   15.3
+    enc-dyn:  -14.1   -5.6    0.5    4.5    8.7    8.5    5.9    4.8    4.0    1.5   -4.6  -13.8
+   duty/100:   -1.9    1.9    2.7    3.7    3.8    2.3    1.7    0.9   -1.3   -2.8   -4.8   -5.4
+
+######## l = 0.1 m: alpha_w'' = 222*th - 4.75*th''  (rad) ########
+run54: rms enc 20.0 cnt, rms dyn 25.2 cnt, corr 0.893, best scale enc/dyn 0.71, best lag -25 ms (corr 0.989); rms(enc-dyn) 11.7 cnt; mean(enc-dyn | v>+100) +9.5, (| v<-100) -11.3 cnt
+run55: rms enc 14.8 cnt, rms dyn 18.3 cnt, corr 0.803, best scale enc/dyn 0.65, best lag -30 ms (corr 0.976); rms(enc-dyn) 10.9 cnt; mean(enc-dyn | v>+100) +9.8, (| v<-100) -10.9 cnt
+run56: rms enc 10.0 cnt, rms dyn 11.2 cnt, corr 0.812, best scale enc/dyn 0.73, best lag -25 ms (corr 0.968); rms(enc-dyn) 6.6 cnt; mean(enc-dyn | v>+100) +9.6, (| v<-100) -6.6 cnt
+run57: rms enc 16.4 cnt, rms dyn 17.7 cnt, corr 0.803, best scale enc/dyn 0.74, best lag -30 ms (corr 0.970); rms(enc-dyn) 10.8 cnt; mean(enc-dyn | v>+100) +8.3, (| v<-100) -10.9 cnt
+run58: rms enc 11.4 cnt, rms dyn 13.3 cnt, corr 0.797, best scale enc/dyn 0.68, best lag -30 ms (corr 0.974); rms(enc-dyn) 8.1 cnt; mean(enc-dyn | v>+100) +6.5, (| v<-100) -9.4 cnt
+run59: rms enc 13.9 cnt, rms dyn 15.3 cnt, corr 0.823, best scale enc/dyn 0.75, best lag -25 ms (corr 0.965); rms(enc-dyn) 8.8 cnt; mean(enc-dyn | v>+100) +6.9, (| v<-100) -9.3 cnt
+
+######## l = 0.07 m: alpha_w'' = 199*th - 4.05*th''  (rad) ########
+run54: rms enc 20.0 cnt, rms dyn 21.7 cnt, corr 0.893, best scale enc/dyn 0.82, best lag -25 ms (corr 0.989); rms(enc-dyn) 9.8 cnt; mean(enc-dyn | v>+100) +8.2, (| v<-100) -9.8 cnt
+run55: rms enc 14.8 cnt, rms dyn 15.7 cnt, corr 0.803, best scale enc/dyn 0.76, best lag -30 ms (corr 0.976); rms(enc-dyn) 9.6 cnt; mean(enc-dyn | v>+100) +8.2, (| v<-100) -9.4 cnt
+run56: rms enc 10.0 cnt, rms dyn 9.6 cnt, corr 0.813, best scale enc/dyn 0.85, best lag -25 ms (corr 0.968); rms(enc-dyn) 6.0 cnt; mean(enc-dyn | v>+100) +8.5, (| v<-100) -5.3 cnt
+run57: rms enc 16.4 cnt, rms dyn 15.2 cnt, corr 0.803, best scale enc/dyn 0.87, best lag -30 ms (corr 0.971); rms(enc-dyn) 10.0 cnt; mean(enc-dyn | v>+100) +6.9, (| v<-100) -9.4 cnt
+run58: rms enc 11.4 cnt, rms dyn 11.4 cnt, corr 0.797, best scale enc/dyn 0.80, best lag -30 ms (corr 0.974); rms(enc-dyn) 7.3 cnt; mean(enc-dyn | v>+100) +5.4, (| v<-100) -8.2 cnt
+run59: rms enc 13.9 cnt, rms dyn 13.2 cnt, corr 0.824, best scale enc/dyn 0.87, best lag -25 ms (corr 0.966); rms(enc-dyn) 8.1 cnt; mean(enc-dyn | v>+100) +5.7, (| v<-100) -8.0 cnt
+
+######## Which drivetrain model maps encoder (motor) -> wheel-from-dynamics best?  (l = 0.085) ########
+pure delay: dyn(t) ~ k*enc(t-tau);  play: dyn ~ k*play(enc, half-width h);  play+delay.  R2 of best fit, band 1.5-20 Hz
+run54: delay R2 0.979 @ 25 ms | play R2 0.975 @ h=10 cnt (gap 20) | play+delay R2 0.986 @ h=4, 15 ms | zero-lag R2 0.797
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):-17.2 [-500,-300):-10.5 [-300,-150):-4.6 [-150,-50):-1.5 [-50,50):+1.2 [50,150):+2.8 [150,300):+5.4 [300,500):+10.0 [500,2000):+15.6
+run55: delay R2 0.952 @ 30 ms | play R2 0.896 @ h=9 cnt (gap 18) | play+delay R2 0.959 @ h=3, 20 ms | zero-lag R2 0.645
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):-17.9 [-500,-300):-14.0 [-300,-150):-6.7 [-150,-50):-2.2 [-50,50):+0.6 [50,150):+2.2 [150,300):+6.5 [300,500):+14.0 [500,2000):+16.1
+run56: delay R2 0.937 @ 25 ms | play R2 0.881 @ h=7 cnt (gap 14) | play+delay R2 0.953 @ h=3, 20 ms | zero-lag R2 0.660
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):+nan [-500,-300):-12.9 [-300,-150):-7.4 [-150,-50):-2.7 [-50,50):+0.0 [50,150):+1.2 [150,300):+7.4 [300,500):+14.7 [500,2000):+20.4
+run57: delay R2 0.942 @ 30 ms | play R2 0.932 @ h=12 cnt (gap 24) | play+delay R2 0.959 @ h=5, 20 ms | zero-lag R2 0.645
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):-22.6 [-500,-300):-14.7 [-300,-150):-6.2 [-150,-50):-1.3 [-50,50):+0.5 [50,150):+2.9 [150,300):+6.8 [300,500):+15.3 [500,2000):+19.4
+run58: delay R2 0.948 @ 30 ms | play R2 0.929 @ h=8 cnt (gap 16) | play+delay R2 0.960 @ h=3, 20 ms | zero-lag R2 0.635
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):+nan [-500,-300):-15.0 [-300,-150):-6.5 [-150,-50):-1.4 [-50,50):+0.8 [50,150):+2.7 [150,300):+7.3 [300,500):+11.7 [500,2000):+nan
+run59: delay R2 0.932 @ 25 ms | play R2 0.875 @ h=7 cnt (gap 14) | play+delay R2 0.941 @ h=3, 20 ms | zero-lag R2 0.679
+   enc - dyn/k by encoder speed bin (cnt/s) [-2000,-500):-20.0 [-500,-300):-13.1 [-300,-150):-6.9 [-150,-50):-1.3 [-50,50):+0.8 [50,150):+2.7 [150,300):+6.9 [300,500):+12.9 [500,2000):+nan

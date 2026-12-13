@@ -1,0 +1,3 @@
+backlash 3 deg (plant N)  : pitch sd 0.364; zero-lag R2 0.481; best delay 40 ms R2 0.905; best play half-width 7 cnt R2 0.841
+backlash 1.5 deg          : pitch sd 0.149; zero-lag R2 0.380; best delay 40 ms R2 0.927; best play half-width 2 cnt R2 0.724
+no backlash               : pitch sd 0.065; zero-lag R2 0.781; best delay 5 ms R2 0.784; best play half-width 0 cnt R2 0.781

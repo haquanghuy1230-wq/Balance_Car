@@ -7,7 +7,8 @@
 static const bal_params_t P = { .kp = 100, .kd = 2, .setpoint_deg = 1.0f,
                                 .arm_window_deg = 5, .trip_deg = 25, .duty_limit = 720,
                                 .deadband = 0, .stall_duty = 700, .stall_counts = 1, .stall_steps = 3,
-                                .kv = 0, .ki = 0, .sp_lim_deg = 3 };
+                                .kv = 0, .ki = 0, .sp_lim_deg = 3,
+                                .rate_alpha = 0.44f, .speed_alpha = 0.2f };
 
 int main(void)
 {

@@ -1,0 +1,9 @@
+=== plant stickslip_noBL
+baseline                       sd 0.416    +0%  |duty|  217  flips/s  3.4  alive 1.00
+rate raw                       sd 0.422    +2%  |duty|  220  flips/s  3.5  alive 1.00
+rate 40 Hz (a.56)              sd 0.422    +1%  |duty|  219  flips/s  3.0  alive 1.00
+speed_alpha .1                 sd 0.491   +18%  |duty|  232  flips/s  1.7  alive 1.00
+rate raw + a.1                 sd 0.504   +21%  |duty|  234  flips/s  3.0  alive 1.00
+rate 40 Hz + a.1               sd 0.496   +19%  |duty|  232  flips/s  2.1  alive 1.00
+rate raw + a.1 + tanh w100     sd 0.486   +17%  |duty|  222  flips/s  1.4  alive 1.00
+a.1 + db80                     sd 0.514   +24%  |duty|  243  flips/s  1.2  alive 1.00

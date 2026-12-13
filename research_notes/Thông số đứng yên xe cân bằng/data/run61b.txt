@@ -1,0 +1,50 @@
+logger mode=0 (done), 1600 samples x 5 ms, setpoint -0.6 deg
+window (ms)       max|err|  duty min..max  flips  wheel L/R cnt/s  sp_off min..max  pos (counts, mean wheel)
+    +0..  +500     0.8   -261.. +314     2     +22    +24   -0.4..+0.2     +12
+  +500.. +1000     0.9   -618.. +568     2      +0     +0   -0.7..+0.8     +12
+ +1000.. +1500     1.0   -645.. +575     5      -4     +4   -0.7..+0.8     +12
+ +1500.. +2000     1.0   -673.. +619     4      +6     +0   -0.8..+0.9     +13
+ +2000.. +2500     1.0   -699.. +594     5     -18    -28   -0.8..+0.9      +2
+ +2500.. +3000     1.1   -703.. +624     6      +0     +4   -0.8..+0.9      +2
+ +3000.. +3500     0.9   -618.. +606     7     +56    +52   -0.8..+0.8     +30
+ +3500.. +4000     1.0   -632.. +581     9     -26    -24   -0.7..+0.8     +17
+ +4000.. +4500     0.9   -549.. +590     3     +18    +16   -0.7..+0.7     +26
+ +4500.. +5000     1.0   -616.. +594     7      -6     -8   -0.7..+0.8     +22
+ +5000.. +5500     1.0   -615.. +591     9     +22    +20   -0.6..+0.8     +32
+ +5500.. +6000     1.0   -638.. +611     5     -64    -58   -0.7..+0.8      +2
+ +6000.. +6500     0.9   -599.. +554     5     +72    +70   -0.6..+0.8     +38
+ +6500.. +7000     1.0   -610.. +569     3     -72    -72   -0.6..+0.8      +2
+ +7000.. +7500     1.0   -604.. +606     4     +16    +16   -0.7..+0.8     +10
+ +7500.. +8000     0.7   -619.. +608     3      +8    +12   -0.8..+0.7     +14
+t=    +0 ms  pitch=  -1.34  err=  -0.76  duty= -248  dL= +0 dR= +0  sp_off=+0.0  A  <- trigger (> 6 deg)
+t= +6500 ms  pitch=  -1.00  err=  -0.42  duty= -119  dL= +0 dR= +0  sp_off=-0.2  A
+t= +6550 ms  pitch=  -0.99  err=  -0.41  duty= -285  dL= -1 dR= +0  sp_off=+0.1  A
+t= +6600 ms  pitch=  -1.14  err=  -0.56  duty= -610  dL= -2 dR= -2  sp_off=+0.5  A
+t= +6650 ms  pitch=   0.02  err=   0.60  duty= +335  dL= +0 dR= +0  sp_off=+0.4  A
+t= +6700 ms  pitch=  -0.16  err=   0.42  duty= +174  dL= +2 dR= +2  sp_off=-0.6  A
+t= +6750 ms  pitch=  -0.64  err=  -0.06  duty= +258  dL= +1 dR= +0  sp_off=-0.3  A
+t= +6800 ms  pitch=  -0.83  err=  -0.25  duty= +109  dL= +1 dR= +1  sp_off=-0.3  A
+t= +6850 ms  pitch=  -0.89  err=  -0.31  duty= -156  dL= +0 dR= +0  sp_off=+0.0  A
+t= +6900 ms  pitch=  -0.97  err=  -0.39  duty= -369  dL= -1 dR= -2  sp_off=+0.2  A
+t= +6950 ms  pitch=  -0.88  err=  -0.30  duty= -402  dL= -2 dR= -2  sp_off=+0.7  A
+t= +7000 ms  pitch=   0.27  err=   0.85  duty= +479  dL= +0 dR= +0  sp_off=+0.1  A
+t= +7050 ms  pitch=  -0.42  err=   0.16  duty= +147  dL= +2 dR= +2  sp_off=-0.7  A
+t= +7100 ms  pitch=  -0.66  err=  -0.08  duty= +284  dL= +0 dR= +0  sp_off=-0.2  A
+t= +7150 ms  pitch=  -0.91  err=  -0.33  duty= -112  dL= +1 dR= +0  sp_off=-0.3  A
+t= +7200 ms  pitch=  -0.93  err=  -0.35  duty= -214  dL= +0 dR= -1  sp_off=+0.0  A
+t= +7250 ms  pitch=  -1.05  err=  -0.47  duty= -484  dL= -2 dR= -2  sp_off=+0.3  A
+t= +7300 ms  pitch=  -0.36  err=   0.22  duty= +142  dL= -1 dR= -1  sp_off=+0.7  A
+t= +7350 ms  pitch=   0.29  err=   0.87  duty= +436  dL= +2 dR= +2  sp_off=-0.3  A
+t= +7400 ms  pitch=  -0.79  err=  -0.21  duty= -260  dL= +0 dR= -1  sp_off=-0.1  A
+t= +7450 ms  pitch=  -0.65  err=  -0.07  duty= -165  dL= +0 dR= +0  sp_off=+0.1  A
+t= +7500 ms  pitch=  -0.30  err=   0.28  duty= +205  dL= +0 dR= +0  sp_off=+0.0  A
+t= +7550 ms  pitch=  -0.16  err=   0.42  duty= +447  dL= +1 dR= +0  sp_off=-0.3  A
+t= +7600 ms  pitch=  -0.78  err=  -0.20  duty= +117  dL= +2 dR= +2  sp_off=-0.8  A
+t= +7650 ms  pitch=  -1.12  err=  -0.54  duty= -179  dL= -1 dR= +0  sp_off=+0.0  A
+t= +7700 ms  pitch=  -1.22  err=  -0.64  duty= -548  dL= -2 dR= -2  sp_off=+0.4  A
+t= +7750 ms  pitch=  -0.23  err=   0.35  duty= +211  dL= +0 dR= +0  sp_off=+0.4  A
+t= +7800 ms  pitch=  -0.09  err=   0.49  duty= +279  dL= +2 dR= +2  sp_off=-0.4  A
+t= +7850 ms  pitch=  -0.68  err=  -0.10  duty= +168  dL= +1 dR= +1  sp_off=-0.3  A
+t= +7900 ms  pitch=  -0.87  err=  -0.29  duty= -174  dL= -1 dR= +0  sp_off=-0.1  A
+t= +7950 ms  pitch=  -0.93  err=  -0.35  duty= -324  dL= -1 dR= -1  sp_off=+0.1  A
+no tilt > 2 deg in the log

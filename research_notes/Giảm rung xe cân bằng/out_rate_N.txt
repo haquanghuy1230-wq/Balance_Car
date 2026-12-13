@@ -1,0 +1,9 @@
+=== plant N: RATE_ALPHA sweep
+alpha 0.32 (fc   15.0 Hz)  sd 0.368  flips/s 6.8
+alpha 0.44 (fc   25.0 Hz)  sd 0.348  flips/s 6.5
+alpha 0.56 (fc   40.5 Hz)  sd 0.356  flips/s 5.9
+alpha 0.70 (fc   74.3 Hz)  sd 0.342  flips/s 5.9
+alpha 0.80 (fc  127.3 Hz)  sd 0.300  flips/s 6.2
+alpha 0.90 (fc  286.5 Hz)  sd 0.277  flips/s 6.5
+alpha 0.95 (fc  604.8 Hz)  sd 0.260  flips/s 6.3
+alpha 1.00 (fc    inf Hz)  sd 0.259  flips/s 7.0

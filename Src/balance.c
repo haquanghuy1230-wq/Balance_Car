@@ -1,7 +1,5 @@
 #include "balance.h"
 
-#define SPEED_ALPHA 0.2f   /* speed low-pass, tau ~20 ms: 100 ms added lag right in the 1-2 s swing band */
-#define RATE_ALPHA  0.44f  /* D-term low-pass: dt / (dt + 1/(2*pi*25 Hz)) at 200 Hz */
 
 static float absf(float x) { return x < 0 ? -x : x; }
 static float clampf(float x, float lim) { return x > lim ? lim : (x < -lim ? -lim : x); }
@@ -17,7 +15,7 @@ static void reset_speed_loop(bal_t *b)
 int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
                      int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok)
 {
-  b->rate_f += RATE_ALPHA * (rate_dps - b->rate_f);  /* runs while disarmed too, so it is settled at arming */
+  b->rate_f += p->rate_alpha * (rate_dps - b->rate_f);  /* runs while disarmed too, so it is settled at arming */
   float e0 = pitch_deg - p->setpoint_deg;  /* plain error, for arming and tripping */
   b->err_deg = e0;
   b->duty = 0;
@@ -52,7 +50,7 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
 
   /* speed loop: moving forward -> lower the setpoint (lean back) to brake */
   float v = 0.5f * (float)wheel_delta / BAL_DT_S;
-  b->speed += SPEED_ALPHA * (v - b->speed);
+  b->speed += p->speed_alpha * (v - b->speed);
   if (p->ki != 0.0f) {                 /* anti-windup: integral alone never exceeds the limit */
     b->travel += b->speed * BAL_DT_S;
     b->travel = clampf(b->travel, p->sp_lim_deg / absf(p->ki));

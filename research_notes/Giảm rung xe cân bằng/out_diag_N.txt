@@ -1,0 +1,8 @@
+case                                       pitch_sd  |duty|  flips/s
+baseline (plant N)                         0.351     255     6.0
+ideal encoder (no quantisation)            0.366     261     5.7
+no sensor noise                            0.356     257     6.1
+no backlash                                0.072     131     0.0
+no Coulomb/stiction                        0.877     353     5.3
+no backlash, db 0, no friction             0.020       5     2.8
+no backlash + no friction (db100 kept)     1.109     360     3.9

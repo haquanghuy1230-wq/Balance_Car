@@ -1,0 +1,52 @@
+=== A. Is the 6-10 Hz band a harmonic of the jitter cycle or independent? ===
+locked% = variance of the cycle-folded mean (36 bins) / total variance of the band-passed signal (100% = fully phase-locked)
+run54: pitch sd 0.148 locked  54% | rate_f sd 6.618 locked  59% | duty sd 81.805 locked  36% | f0 2.71 Hz, 6-10 Hz peak 8.29 Hz, power within 0.4 Hz of 2f0/3f0: 84% (band width share 18%) | kd*rate_f 6-10 Hz rms 93 duty
+run55: pitch sd 0.168 locked  84% | rate_f sd 7.011 locked  81% | duty sd 103.721 locked  83% | f0 3.33 Hz, 6-10 Hz peak 6.44 Hz, power within 0.4 Hz of 2f0/3f0: 58% (band width share 22%) | kd*rate_f 6-10 Hz rms 112 duty
+run56: pitch sd 0.129 locked  20% | rate_f sd 5.316 locked  20% | duty sd 84.115 locked  19% | f0 3.14 Hz, 6-10 Hz peak 6.29 Hz, power within 0.4 Hz of 2f0/3f0: 50% (band width share 36%) | kd*rate_f 6-10 Hz rms 85 duty
+run57: pitch sd 0.130 locked  57% | rate_f sd 5.690 locked  64% | duty sd 71.771 locked  41% | f0 2.86 Hz, 6-10 Hz peak 6.00 Hz, power within 0.4 Hz of 2f0/3f0: 74% (band width share 21%) | kd*rate_f 6-10 Hz rms 91 duty
+run58: pitch sd 0.154 locked  82% | rate_f sd 6.597 locked  80% | duty sd 110.509 locked  83% | f0 3.29 Hz, 6-10 Hz peak 6.43 Hz, power within 0.4 Hz of 2f0/3f0: 97% (band width share 29%) | kd*rate_f 6-10 Hz rms 106 duty
+run59: pitch sd 0.121 locked  46% | rate_f sd 5.286 locked  50% | duty sd 77.931 locked  37% | f0 3.00 Hz, 6-10 Hz peak 6.00 Hz, power within 0.4 Hz of 2f0/3f0: 69% (band width share 29%) | kd*rate_f 6-10 Hz rms 85 duty
+run56 (1, 8): 6-10 Hz pitch sd calm 0.076 vs rest 0.145 deg; rate_f sd calm 3.3 vs rest 5.9 dps; kd*rate_f 6-10 Hz calm 52 vs rest 95 duty
+run55 (6.2, 8): 6-10 Hz pitch sd calm 0.028 vs rest 0.117 deg; rate_f sd calm 1.2 vs rest 4.9 dps; kd*rate_f 6-10 Hz calm 19 vs rest 78 duty
+
+=== B. Short duty flips (new sign held < 20 ms): what triggers them ===
+run54: 6 of 46 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 69 vs held flips 72 vs all samples 72 duty
+run55: 2 of 31 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 115 vs held flips 126 vs all samples 103 duty
+run56: 12 of 46 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 30 vs held flips 55 vs all samples 48 duty
+run57: 8 of 51 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 151 vs held flips 68 vs all samples 87 duty
+run58: 10 of 55 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 67 vs held flips 96 vs all samples 80 duty
+run59: 4 of 49 flips are short; |kd*rate_f(6-30 Hz)| at short flips median 34 vs held flips 77 vs all samples 65 duty
+
+=== C. Body "kicks" (|d rate_f/dt| peak > 600 dps/s): timing vs duty flip and encoder motion ===
+Dr = rate_f change over -20..+30 ms around the peak; v_enc = encoder speed (mean wheel) at the peak; n_enc = encoder counts moved in the kick-causing direction
+since the encoder last reversed; dt_flip = ms since the duty flip whose sign causes the kick (kick dr>0 <-> duty<0)
+run54: 65 kicks (65 with |Dr|>8 dps); for those: |Dr| median 24.2 dps, v_enc (drive dir) median 533 cnt/s, n_enc median 24 (p25 0, p75 26) counts, dt_flip median 95 ms, duty (drive dir) median 482; corr(|Dr|, v_enc) 0.76, corr(|Dr|, duty) 0.77
+run55: 45 kicks (45 with |Dr|>8 dps); for those: |Dr| median 25.7 dps, v_enc (drive dir) median 467 cnt/s, n_enc median 18 (p25 0, p75 24) counts, dt_flip median 100 ms, duty (drive dir) median 443; corr(|Dr|, v_enc) 0.86, corr(|Dr|, duty) 0.85
+run56: 30 kicks (29 with |Dr|>8 dps); for those: |Dr| median 25.8 dps, v_enc (drive dir) median 400 cnt/s, n_enc median 18 (p25 4, p75 23) counts, dt_flip median 90 ms, duty (drive dir) median 380; corr(|Dr|, v_enc) 0.45, corr(|Dr|, duty) 0.57
+run57: 77 kicks (76 with |Dr|>8 dps); for those: |Dr| median 25.3 dps, v_enc (drive dir) median 433 cnt/s, n_enc median 20 (p25 0, p75 27) counts, dt_flip median 105 ms, duty (drive dir) median 454; corr(|Dr|, v_enc) 0.78, corr(|Dr|, duty) 0.72
+run58: 50 kicks (49 with |Dr|>8 dps); for those: |Dr| median 27.7 dps, v_enc (drive dir) median 400 cnt/s, n_enc median 17 (p25 2, p75 22) counts, dt_flip median 95 ms, duty (drive dir) median 393; corr(|Dr|, v_enc) 0.37, corr(|Dr|, duty) 0.61
+run59: 41 kicks (41 with |Dr|>8 dps); for those: |Dr| median 26.2 dps, v_enc (drive dir) median 467 cnt/s, n_enc median 20 (p25 2, p75 25) counts, dt_flip median 95 ms, duty (drive dir) median 425; corr(|Dr|, v_enc) 0.57, corr(|Dr|, duty) 0.72
+pooled: 305 kicks, |Dr| = 1.53 dps per 100 cnt/s * v_enc +21.6; rigid point-mass impulse estimate 100 cnt/s = 0.01 m/s -> 0.01/0.085 rad/s = 6.7 dps
+
+=== D. Drive gain / battery proxy: encoder speed vs duty while running (|duty|>250, same-sign speed) ===
+fit v_enc = a*(duty - sign*b) on samples 25 ms after duty (motor lag); a = counts/s per duty, b = apparent breakaway duty
+run54: a 0.828 cnt/s per duty (1.21 duty per cnt/s), b -44 duty, n=935
+run55: a 0.708 cnt/s per duty (1.41 duty per cnt/s), b -105 duty, n=507
+run56: a 0.799 cnt/s per duty (1.25 duty per cnt/s), b -15 duty, n=373
+run57: a 0.665 cnt/s per duty (1.50 duty per cnt/s), b -153 duty, n=666
+run58: a 0.666 cnt/s per duty (1.50 duty per cnt/s), b -84 duty, n=662
+run59: a 0.782 cnt/s per duty (1.28 duty per cnt/s), b -40 duty, n=630
+
+=== E. What grows the duty between a held duty flip and the next kick? (sign-normalised to the drive direction) ===
+terms of u: speed feedback = kff*speed - kp*sp_off (= Kv_tot-type positive velocity feedback from the motor-side encoder), pitch = kp*(pitch - setpoint), rate = kd*rate_f
+run54: 46 flip->kick intervals, median length 70 ms: d(duty) +550 = speed fb +614 + pitch +41 + rate -64 (medians); speed-fb share of sum 108%; encoder moved +12 counts, pitch moved +0.20 deg in the drive direction
+run55: 40 flip->kick intervals, median length 80 ms: d(duty) +448 = speed fb +556 + pitch +37 + rate -72 (medians); speed-fb share of sum 140%; encoder moved +12 counts, pitch moved +0.18 deg in the drive direction
+run56: 28 flip->kick intervals, median length 68 ms: d(duty) +325 = speed fb +329 + pitch +60 + rate -44 (medians); speed-fb share of sum 104%; encoder moved +7 counts, pitch moved +0.30 deg in the drive direction
+run57: 63 flip->kick intervals, median length 85 ms: d(duty) +442 = speed fb +491 + pitch +36 + rate +6 (medians); speed-fb share of sum 113%; encoder moved +12 counts, pitch moved +0.18 deg in the drive direction
+run58: 49 flip->kick intervals, median length 75 ms: d(duty) +345 = speed fb +390 + pitch +34 + rate -48 (medians); speed-fb share of sum 112%; encoder moved +8 counts, pitch moved +0.17 deg in the drive direction
+run59: 34 flip->kick intervals, median length 78 ms: d(duty) +454 = speed fb +504 + pitch +48 + rate -15 (medians); speed-fb share of sum 107%; encoder moved +12 counts, pitch moved +0.24 deg in the drive direction
+
+=== F. Historical low-jitter runs: one-sided duty? ===
+run45 (200, 18, 1.3, 0.0022, 0, 0.8, 5, 100): mean duty +248, frac duty>0 0.91, mean |duty| 296, mean encoder speed +193 cnt/s, mean sp_off -0.42, mean err +0.06
+run46 (200, 18, 0.65, 0.0022, 0, 0.8, 5, 100): mean duty +37, frac duty>0 0.55, mean |duty| 294, mean encoder speed +22 cnt/s, mean sp_off -0.05, mean err +0.04
+run48 (200, 14, 0.65, 0.0022, 0.0005, 0.8, 5, 100): mean duty +220, frac duty>0 1.00, mean |duty| 221, mean encoder speed +118 cnt/s, mean sp_off -0.53, mean err +0.13
