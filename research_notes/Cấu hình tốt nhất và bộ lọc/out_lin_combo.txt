@@ -1,0 +1,9 @@
+ C0 CURRENT kd14 Kv1.24 ki.0015     kp  200 kd 14.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00150 | maxRe  -0.47 zeta 0.19 T 0.5 | gain 0.71-1.23 | box worst +2.65 frac 0.75
+ kd14 Kv1.24 ki.0005                kp  200 kd 14.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00050 | maxRe  -0.22 zeta 0.19 T 0.49 | gain 0.69-1.24 | box worst +2.52 frac 0.76
+ kd16 Kv1.24 ki.0015                kp  200 kd 16.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00150 | maxRe  -0.47 zeta 0.29 T 0.53 | gain 0.71-1.41 | box worst +2.21 frac 0.85
+ C1 kd18 Kv1.24 ki.0015             kp  200 kd 18.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00150 | maxRe  -0.47 zeta 0.39 T 0.58 | gain 0.71-1.66 | box worst +1.78 frac 0.91
+ kd18 Kv1.24 ki.0008                kp  200 kd 18.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00080 | maxRe  -0.33 zeta 0.38 T 0.57 | gain 0.70-1.67 | box worst +1.67 frac 0.94
+ C2 kd16 Kv1.10 ki.0015             kp  200 kd 16.0 Kv_tot 1.10 kv0.0015 kff0.80 ki0.00150 | maxRe  -0.50 zeta 0.53 T 0.6 | gain 0.81-2.08 | box worst +0.74 frac 0.73
+ C6 kd18 Kv1.16 ki.0015             kp  200 kd 18.0 Kv_tot 1.16 kv0.0018 kff0.80 ki0.00150 | maxRe  -0.49 zeta 0.53 T 0.63 | gain 0.77-2.14 | box worst +0.98 frac 0.91
+ kd16 Kv1.16 ki.0008                kp  200 kd 16.0 Kv_tot 1.16 kv0.0018 kff0.80 ki0.00080 | maxRe  -0.37 zeta 0.42 T 0.56 | gain 0.75-1.73 | box worst +1.29 frac 0.96
+ kd18 Kv1.20 ki.0008                kp  200 kd 18.0 Kv_tot 1.20 kv0.0020 kff0.80 ki0.00080 | maxRe  -0.35 zeta 0.45 T 0.59 | gain 0.72-1.88 | box worst +1.27 frac 0.96

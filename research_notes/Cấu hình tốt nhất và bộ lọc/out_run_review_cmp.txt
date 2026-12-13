@@ -1,0 +1,7 @@
+run40: 50ms rows -1400..-450: n=20, pitch sd 0.38, pp 1.28, mean 1.88; hold-window duty range median 920
+run41: 50ms rows -1400..-550: n=18, pitch sd 0.36, pp 1.33, mean 1.93; hold-window duty range median 868
+run42a: settled from 6.51s: full-rate pitch sd 0.52; 50ms-subsampled sd 0.53, pp 1.97; 500 ms window duty range median 1162
+run46: settled from 1.6s: full-rate pitch sd 0.41; 50ms-subsampled sd 0.40, pp 1.77; 500 ms window duty range median 1227
+run49: settled from 3.29s: full-rate pitch sd 0.80; 50ms-subsampled sd 0.80, pp 2.70; 500 ms window duty range median 1437
+run50: settled from 4.46s: full-rate pitch sd 0.79; 50ms-subsampled sd 0.80, pp 2.30; 500 ms window duty range median 1435
+run51: settled from 4.88s: full-rate pitch sd 0.82; 50ms-subsampled sd 0.83, pp 2.31; 500 ms window duty range median 1410

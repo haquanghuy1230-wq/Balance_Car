@@ -109,10 +109,12 @@ volatile int32_t bal_arm;
      wheels-up), else the car runs away (runs 31-35); kff carries most of it so the sp_lim
      clamp cannot take the braking away at speed (runs 42a/43 fell that way)
    - kv-only above ~0.0055 at kp 200 oscillates at ~0.4 s (runs 37-39); kd 18 chatters at 8 Hz (run 46)
-   - balance point ~0.6 deg, but shifts with where the car stands (floor), so ki holds position:
-     run 49 stopped after ~4.5 cm and stood still +-4 mm. Remaining: ~+-1 deg gearbox-backlash jitter */
-volatile bal_params_t bal_p = { .kp = 200, .kd = 14, .setpoint_deg = 0.65f,
-                                .kv = 0.0022f, .ki = 0.0015f, .sp_lim_deg = 5, .kff = 0.8f,
+   - balance point shifts with where the car stands (floor); ki holds position, drifting
+     (setpoint - balance)/ki before it stops (~6.7 cm per deg). 2026-12-13 (runs 54-58): setpoint
+     = mean standstill pitch -0.58 removed the drift (+-5 mm); kd 16 + kv 0.0020 halved the
+     gearbox-backlash jitter (pitch sd 0.80 -> 0.38/0.43 deg); kv 0.0018 was worse (run 57) */
+volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
+                                .kv = 0.0020f, .ki = 0.0015f, .sp_lim_deg = 5, .kff = 0.8f,
                                 .arm_window_deg = 8, .trip_deg = 25, .duty_limit = MOTOR_DUTY_MAX,
                                 /* deadband 100: wheels-up log showed no motion below ~|100| duty */
                                 .deadband = 100,

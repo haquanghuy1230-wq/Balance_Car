@@ -1,0 +1,85 @@
+=== runs 31-41 (.txt, last 8 s before trip/lay-down; pos from log start) ===
+run31 (150, 12, 3.2, 0, 0, 0, 3, 100) settled(last, pos within ±50) 0.0s of 7.5s, drift before +416, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 22.30 mean 10.09 duty pp 1988 (-1400, -100)
+   pos  [-72, -309, 60, 50, 56, 56, 56, 56, 58, -175, -577, -758, -121, 316, 344]
+   v    [-145, -473, 737, -18, 10, 0, 0, 0, 4, -465, -804, -361, 1273, 874, 55]
+   err  [2.5, 3.2, 7.4, 3.8, 0.4, 0.2, 0.2, 0.2, 0.4, 4.7, 5.2, 3.5, 19.0, 23.3, 3.2]
+run32 (150, 12, 2.4, 0, 0, 0, 3, 100) settled(last, pos within ±50) 0.0s of 3.5s, drift before +575, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 11.64 mean 4.36 duty pp 2755 (-1360, -110)
+   pos  [-18, -4, 36, 196, 437, 320, 557]
+   v    [-36, 28, 79, 321, 482, -234, 474]
+   err  [0.7, 0.5, 1.3, 2.6, 3.3, 2.7, 5.2]
+run33 (150, 12, 2.4, 0.003, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 7.0s, drift before +2312, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 14.31 mean 5.98 duty pp 3088 (-1365, -115)
+   pos  [19, 34, 84, 169, 252, 628, 1526, 1710, 1726, 1753, 1766, 1776, 1740, 2331]
+   v    [38, 30, 99, 171, 167, 751, 1797, 367, 32, 54, 25, 21, -72, 1182]
+   err  [0.5, 0.4, 0.4, 0.8, 0.8, 3.6, 9.7, 7.9, 1.0, 0.9, 0.9, 0.9, 1.4, 8.4]
+run34 (150, 12, 1.9, 0.003, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 7.0s, drift before +1162, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 10.70 mean 2.81 duty pp 2606 (-1390, -140)
+   pos  [-29, -34, -24, 15, 114, 237, 221, 216, -88, 450, 948, 1002, 1062, 1133]
+   v    [-58, -11, 21, 78, 199, 245, -32, -11, -608, 1076, 998, 108, 119, 142]
+   err  [2.2, 0.4, 0.5, 0.7, 0.8, 1.7, 1.8, 2.6, 2.4, 5.2, 10.7, 1.7, 1.3, 5.6]
+run35 (200, 12, 1.9, 0.003, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 5.5s, drift before +1164, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 23.99 mean 1.56 duty pp 4320 (-1375, -125)
+   pos  [-112, -409, -369, -312, -196, -115, 126, 790, 1794, 884, 1052]
+   v    [-225, -593, 80, 114, 231, 163, 481, 1330, 2007, -1821, 336]
+   err  [2.3, 1.9, 0.9, 0.8, 0.9, 1.1, 1.1, 3.2, 11.9, 10.0, 12.9]
+run36 (200, 12, 1.9, 0.006, 0, 0, 5, 100) settled(last, pos within ±50) 1.0s of 7.5s, drift before +204, pos_pp 24, median win max|err| 2.40, median win duty range 1877, sp_off (-4.6, 5.0), rows pitch pp 15.95 mean 2.88 duty pp 3116 (-1400, -100)
+   pos  [-124, -460, -417, -246, 36, 50, 71, -426, -714, -538, -277, 8, 80, 56, 32]
+   v    [-247, -674, 87, 342, 564, 29, 41, -993, -578, 352, 523, 569, 146, -50, -47]
+   err  [2.7, 1.7, 1.4, 1.2, 1.2, 2.4, 2.4, 2.2, 1.8, 1.6, 1.2, 1.1, 2.5, 2.3, 2.5]
+run37 (200, 12, 1.9, 0.008, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 7.5s, drift before -269, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 5.75 mean 1.99 duty pp 2577 (-1400, -100)
+   pos  [-19, -58, -46, 4, 54, 90, 148, -28, -351, -213, 314, -57, -91, -210, -288]
+   v    [-38, -77, 23, 99, 102, 71, 115, -352, -645, 276, 1053, -741, -68, -239, -155]
+   err  [4.2, 3.9, 3.8, 3.7, 3.8, 3.8, 3.2, 3.3, 2.5, 3.3, 3.1, 3.2, 3.2, 2.9, 3.2]
+run38 (200, 12, 1.9, 0.007, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 7.5s, drift before +857, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 7.65 mean 1.99 duty pp 3471 (-1400, -100)
+   pos  [140, 837, 1828, 721, 208, 458, 681, 783, 826, 820, 822, 922, 862, 870, 997]
+   v    [280, 1394, 1983, -2215, -1025, 498, 447, 204, 87, -14, 5, 200, -121, 17, 254]
+   err  [2.3, 3.4, 10.5, 9.8, 3.0, 2.0, 2.2, 2.7, 3.0, 3.2, 3.1, 2.9, 3.1, 3.2, 3.2]
+run39 (200, 14, 1.9, 0.007, 0, 0, 5, 100) settled(last, pos within ±50) 0.0s of 7.5s, drift before +284, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 14.58 mean 2.66 duty pp 3090 (-1400, -100)
+   pos  [-22, -85, -376, -759, -586, -158, -26, 30, 85, 134, 86, 179, 166, 196, 262]
+   v    [-45, -125, -581, -767, 345, 856, 265, 111, 111, 97, -94, 185, -25, 60, 131]
+   err  [2.6, 2.5, 2.1, 2.3, 2.3, 1.6, 2.1, 2.9, 2.6, 2.7, 2.5, 2.7, 2.9, 2.8, 2.6]
+run40 (200, 14, 1.9, 0.0053, 0, 0, 5, 100) settled(last, pos within ±50) 5.5s of 7.5s, drift before -286, pos_pp 40, median win max|err| 0.70, median win duty range 914, sp_off (-2.3, 1.9), rows pitch pp 5.91 mean 1.52 duty pp 2637 (-1400, -100)
+   pos  [71, -22, -134, -215, -286, -308, -296, -316, -288, -317, -299, -315, -313, -303, -326]
+   v    [142, -186, -224, -162, -142, -43, 24, -42, 57, -58, 36, -32, 4, 20, -45]
+   err  [1.5, 0.4, 0.3, 0.3, 0.2, 0.2, 0.6, 0.7, 0.7, 0.7, 0.7, 0.6, 0.7, 0.6, 0.8]
+run41 (200, 14, 1.9, 0.0053, 0, 0, 5, 50) settled(last, pos within ±50) 0.0s of 7.5s, drift before -171, pos_pp -, median win max|err| -, median win duty range -, sp_off None, rows pitch pp 17.10 mean -0.20 duty pp 2512 (-1400, -100)
+   pos  [23, 28, 28, 30, 24, 18, 4, 0, 30, 34, 34, 26, -2, -3, -148]
+   v    [46, 11, -1, 3, -10, -12, -28, -9, 59, 8, 0, -16, -54, -3, -291]
+   err  [0.7, 0.8, 0.7, 0.7, 0.8, 0.7, 0.6, 0.6, 0.6, 0.6, 0.7, 0.7, 0.7, 0.8, 1.5]
+
+=== runs 42a-52 (.hex, 8 s from arming) ===
+run42a (200, 14, 1.9, 0.0053, 0, 0, 5, 100) trip=False t_end 8.00; t_settle 6.51 s, settled 1.49 s; peak drift +1953, drift@settle +1649, final pos +1699, pos range (-34.0, 1953.0), vmax(0.5s) 1874
+   settled: pos_pp 88, pitch pp 2.00 (p5-95 1.57, sd 0.52), mean pitch 1.90, period 0.372 s, duty pp 1301 (p5-95 1030, rms 342), flips/s 5.4, sp_off mean -0.19 pp 5.2
+   whole log: pitch pp 13.56, duty pp 3901, period 0.583, clamp frac 0.019
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(1.87, 20, 1.62, -0.07), (1.65, 348, 0.65, -1.66), (1.28, 1337, 1.42, -4.71), (2.05, 869, 2.52, 2.28), (2.61, 670, 2.27, 1.24), (4.2, 1822, 13.56, -3.6), (2.21, 1718, 3.12, 0.63), (1.88, 1699, 1.76, 0.07)]
+run43 (200, 18, 1.9, 0.0053, 0, 0, 5, 100) trip=True t_end 6.25; t_settle - s, settled 0.00 s; peak drift +1626, drift@settle +1626, final pos +1626, pos range (-274.5, 1626.0), vmax(0.5s) 2479
+   whole log: pitch pp 38.85, duty pp 4320, period 0.584, clamp frac 0.209
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(1.92, -7, 1.1, 0.07), (1.44, 692, 1.26, -3.43), (2.81, 936, 10.53, -0.28), (1.37, 867, 10.02, -0.99), (-2.72, -1, 16.19, 1.33), (2.65, 1012, 5.27, -3.73)]
+run44 (200, 18, 1.9, 0.0022, 0, 0.8, 5, 100) trip=False t_end 8.00; t_settle - s, settled 0.00 s; peak drift +1672, drift@settle +1518, final pos +1518, pos range (-70.0, 1672.0), vmax(0.5s) 867
+   whole log: pitch pp 9.18, duty pp 4320, period 0.368, clamp frac 0.024
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(1.78, -3, 3.0, 0.03), (1.62, 152, 0.93, -0.31), (1.33, 453, 0.5, -0.61), (0.87, 968, 0.62, -1.08), (1.2, 1231, 2.87, -0.55), (1.86, 1250, 3.14, -0.05), (1.86, 1232, 3.83, -0.01), (1.98, 1518, 9.18, -0.57)]
+run45 (200, 18, 1.3, 0.0022, 0, 0.8, 5, 100) trip=False t_end 8.00; t_settle - s, settled 0.00 s; peak drift +1379, drift@settle +1379, final pos +1379, pos range (-17.0, 1379.0), vmax(0.5s) 412
+   whole log: pitch pp 2.41, duty pp 1764, period 0.778, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(1.17, 27, 0.96, -0.04), (1.14, 155, 0.68, -0.23), (0.63, 505, 0.65, -0.71), (0.67, 803, 0.23, -0.6), (0.69, 1072, 0.41, -0.55), (1.19, 1144, 0.76, -0.12), (1.3, 1184, 2.13, -0.09), (0.92, 1379, 2.28, -0.38)]
+run46 (200, 18, 0.65, 0.0022, 0, 0.8, 5, 100) trip=False t_end 8.00; t_settle 1.60 s, settled 6.39 s; peak drift +284, drift@settle +284, final pos +369, pos range (0.0, 377.5), vmax(0.5s) 293
+   settled: pos_pp 94, pitch pp 1.96 (p5-95 1.34, sd 0.41), mean pitch 0.66, period 0.320 s, duty pp 1605 (p5-95 1126, rms 349), flips/s 12.2, sp_off mean -0.03 pp 1.9
+   whole log: pitch pp 3.18, duty pp 1605, period 0.318, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.5, 215, 3.05, -0.42), (0.51, 306, 0.89, -0.16), (0.65, 313, 1.69, -0.0), (0.67, 320, 1.57, -0.01), (0.67, 326, 1.48, -0.02), (0.69, 337, 1.3, -0.01), (0.64, 342, 1.37, -0.01), (0.63, 369, 1.78, -0.08)]
+run47 (200, 14, 0.65, 0.0022, 0, 0.8, 5, 100) trip=False t_end 8.00; t_settle - s, settled 0.00 s; peak drift +965, drift@settle +962, final pos +962, pos range (0.0, 965.0), vmax(0.5s) 342
+   whole log: pitch pp 4.12, duty pp 1962, period 0.350, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.58, 107, 2.67, -0.22), (0.46, 238, 1.77, -0.24), (0.46, 345, 0.7, -0.19), (0.57, 389, 2.13, -0.1), (0.34, 608, 2.11, -0.43), (0.01, 925, 0.24, -0.65), (0.67, 939, 3.6, -0.02), (0.61, 962, 4.12, -0.06)]
+run48 (200, 14, 0.65, 0.0022, 0.0005, 0.8, 5, 100) trip=False t_end 8.00; t_settle - s, settled 0.00 s; peak drift +926, drift@settle +926, final pos +926, pos range (0.0, 926.0), vmax(0.5s) 342
+   whole log: pitch pp 2.49, duty pp 1562, period 0.368, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.46, 98, 2.49, -0.23), (0.03, 372, 1.83, -0.66), (0.44, 428, 0.85, -0.27), (0.32, 529, 0.68, -0.41), (0.32, 606, 0.42, -0.4), (0.46, 646, 0.64, -0.37), (0.28, 741, 0.57, -0.5), (-0.07, 926, 0.57, -0.77)]
+run49 (200, 14, 0.65, 0.0022, 0.0015, 0.8, 5, 100) trip=False t_end 8.00; t_settle 3.29 s, settled 4.71 s; peak drift +497, drift@settle +445, final pos +470, pos range (-13.0, 515.5), vmax(0.5s) 343
+   settled: pos_pp 70, pitch pp 2.73 (p5-95 2.28, sd 0.80), mean pitch -0.10, period 0.314 s, duty pp 1782 (p5-95 1277, rms 410), flips/s 6.4, sp_off mean -0.72 pp 2.8
+   whole log: pitch pp 2.98, duty pp 1782, period 0.318, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.55, 81, 2.03, -0.19), (-0.29, 403, 1.14, -1.0), (-0.14, 487, 1.48, -0.79), (-0.08, 485, 2.73, -0.68), (-0.08, 505, 2.35, -0.75), (-0.14, 504, 2.48, -0.72), (-0.13, 486, 2.29, -0.68), (-0.06, 469, 2.33, -0.66)]
+run50 (200, 14, 0.65, 0.0022, 0.0015, 0.8, 5, 100) trip=False t_end 8.00; t_settle 4.46 s, settled 3.54 s; peak drift +753, drift@settle +698, final pos +762, pos range (-44.0, 785.5), vmax(0.5s) 782
+   settled: pos_pp 87, pitch pp 2.43 (p5-95 2.08, sd 0.80), mean pitch -0.49, period 0.322 s, duty pp 1704 (p5-95 1303, rms 411), flips/s 5.1, sp_off mean -1.12 pp 2.6
+   whole log: pitch pp 3.17, duty pp 1714, period 0.333, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.21, 264, 2.51, -0.58), (-1.19, 671, 1.49, -1.7), (-0.3, 691, 0.91, -1.05), (-0.45, 727, 2.45, -1.12), (-0.41, 740, 2.43, -1.07), (-0.44, 756, 2.29, -1.09), (-0.48, 754, 2.02, -1.07), (-0.51, 761, 2.09, -1.11)]
+run51 (200, 14, 0.2, 0.0022, 0.0015, 0.8, 5, 100) trip=False t_end 8.00; t_settle 4.88 s, settled 3.11 s; peak drift +519, drift@settle +465, final pos +519, pos range (0.0, 536.5), vmax(0.5s) 348
+   settled: pos_pp 72, pitch pp 2.42 (p5-95 2.19, sd 0.82), mean pitch -0.58, period 0.311 s, duty pp 1724 (p5-95 1307, rms 417), flips/s 6.8, sp_off mean -0.78 pp 2.5
+   whole log: pitch pp 2.88, duty pp 1771, period 0.318, clamp frac 0.000
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(0.03, 158, 1.99, -0.38), (-0.72, 390, 0.5, -0.9), (-0.49, 404, 2.39, -0.63), (-0.47, 474, 2.32, -0.77), (-0.59, 518, 2.4, -0.79), (-0.61, 530, 2.36, -0.76), (-0.59, 534, 2.25, -0.76), (-0.62, 519, 2.2, -0.73)]
+run52 (150, 12, 0.0, 0, 0, 0, 5, 100) trip=False t_end 8.00; t_settle - s, settled 0.00 s; peak drift +1668, drift@settle +1316, final pos +1316, pos range (-45.0, 1668.0), vmax(0.5s) 1944
+   whole log: pitch pp 25.08, duty pp 4196, period 0.778, clamp frac 0.018
+   1s blocks (mean pitch, pos@end, pitch pp, mean sp_off): [(-0.17, 11, 2.61, 0.0), (2.27, 442, 3.44, 0.0), (5.33, 1408, 4.95, 0.0), (-0.73, 1228, 5.2, 0.0), (1.95, 1508, 13.33, 0.0), (-6.46, 306, 8.44, 0.0), (4.6, 1300, 19.08, 0.0), (1.01, 1316, 14.51, 0.0)]

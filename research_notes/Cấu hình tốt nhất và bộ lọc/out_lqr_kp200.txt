@@ -1,0 +1,54 @@
+
+=== LQR scaled to kp = 320
+ S1 (2deg,30dps,5cm,.2m/s)    d_max 0.0255  kd 43.67  Kv_tot 1.655  kp*ki  0.183 (ki 0.00057)  ideal poles -0.23+0.00j, -5.92+0.00j, -8.03+0.00j, -145.63+0.00j
+ S2 (2,30,20cm,.3)            d_max 0.0390  kd 43.14  Kv_tot 1.622  kp*ki  0.070 (ki 0.00022)  ideal poles -0.09+0.00j, -5.47+0.00j, -8.57+0.00j, -147.82+0.00j
+ S3 (2,60,10cm,.3)            d_max 0.0353  kd 43.16  Kv_tot 1.638  kp*ki  0.127 (ki 0.00040)  ideal poles -0.16+0.00j, -5.53+0.00j, -8.66+0.00j, -144.72+0.00j
+ S4 (2,15,10cm,.3)            d_max 0.0292  kd 43.97  Kv_tot 1.632  kp*ki  0.105 (ki 0.00033)  ideal poles -0.13+0.00j, -6.17+0.00j, -7.36+0.00j, -152.46+0.00j
+ S5 (2,30,50cm,.1)            d_max 0.0381  kd 43.19  Kv_tot 1.619  kp*ki  0.027 (ki 0.00009)  ideal poles -0.03+0.00j, -5.53+0.00j, -8.53+0.00j, -148.71+0.00j
+ S6 (2,30,10cm,.6)            d_max 0.0340  kd 43.37  Kv_tot 1.636  kp*ki  0.122 (ki 0.00038)  ideal poles -0.15+0.00j, -5.63+0.00j, -8.37+0.00j, -146.80+0.00j
+
+=== LQR scaled to kp = 410
+ S1 (2deg,30dps,5cm,.2m/s)    d_max 0.0994  kd 52.27  Kv_tot 1.861  kp*ki  0.713 (ki 0.00174)  ideal poles -0.89+0.00j, -3.84+0.00j, -10.72+0.00j, -169.03+0.00j
+ S2 (2,30,20cm,.3)            d_max 0.1230  kd 49.55  Kv_tot 1.696  kp*ki  0.221 (ki 0.00054)  ideal poles -0.27+0.00j, -3.43+0.00j, -11.40+0.00j, -179.57+0.00j
+ S3 (2,60,10cm,.3)            d_max 0.1214  kd 48.13  Kv_tot 1.769  kp*ki  0.435 (ki 0.00106)  ideal poles -0.54+0.00j, -3.39+0.00j, -13.35+0.00j, -154.03+0.00j
+ S4 (2,15,10cm,.3)            d_max 0.0984  kd 56.21  Kv_tot 1.738  kp*ki  0.353 (ki 0.00086)  ideal poles -0.44+0.00j, -4.19+0.00j, -7.47+0.00j, -222.80+0.00j
+ S5 (2,30,50cm,.1)            d_max 0.1138  kd 50.74  Kv_tot 1.726  kp*ki  0.082 (ki 0.00020)  ideal poles -0.09+0.00j, -3.86+0.00j, -11.02+0.00j, -182.78+0.00j
+ S6 (2,30,10cm,.6)            d_max 0.1160  kd 50.43  Kv_tot 1.754  kp*ki  0.416 (ki 0.00101)  ideal poles -0.52+0.00j, -3.50+0.00j, -11.23+0.00j, -175.20+0.00j
+
+=== discrete check (refit model)
+ CURRENT kd14 Kv1.24 ki.0015        kp  200 kd 14.0 Kv_tot 1.24 kv0.0022 kff0.80 ki0.00150 | maxRe  -0.47 zeta 0.19 T 0.5 | gain 0.71-1.23 | box worst +2.65 frac 0.75
+ T1 kd18 Kv1.16 ki.0005             kp  200 kd 18.0 Kv_tot 1.16 kv0.0018 kff0.80 ki0.00050 | maxRe  -0.26 zeta 0.52 T 0.61 | gain 0.74-2.17 | box worst +0.81 frac 0.98
+ kp200 + LQR ratio kd27 Kv1.6       kp  200 kd 27.0 Kv_tot 1.60 kv0.0040 kff0.80 ki0.00050 | maxRe  -0.12 zeta 0.18 T 0.57 | gain 0.53-1.38 | box worst +2.91 frac 0.69
+ LQR320 S1                          kp  320 kd 43.7 Kv_tot 1.66 kv0.0027 kff0.80 ki0.00057 | maxRe  -0.21 zeta 0.86 T 1.28 | gain 0.53-3.00 | box worst -0.19 frac 1.00
+ LQR320 S2                          kp  320 kd 43.1 Kv_tot 1.62 kv0.0026 kff0.80 ki0.00022 | maxRe  -0.09 zeta 0.88 T 1.28 | gain 0.53-3.00 | box worst -0.08 frac 1.00
+ LQR320 S3                          kp  320 kd 43.2 Kv_tot 1.64 kv0.0026 kff0.80 ki0.00040 | maxRe  -0.15 zeta 0.86 T 1.2 | gain 0.53-3.00 | box worst -0.13 frac 1.00
+ LQR320 S4                          kp  320 kd 44.0 Kv_tot 1.63 kv0.0026 kff0.80 ki0.00033 | maxRe  -0.13 zeta 1.0 T inf | gain 0.53-3.00 | box worst -0.11 frac 1.00
+ LQR320 S5                          kp  320 kd 43.2 Kv_tot 1.62 kv0.0026 kff0.80 ki0.00009 | maxRe  -0.03 zeta 0.88 T 1.28 | gain 0.52-3.00 | box worst -0.03 frac 1.00
+ LQR320 S6                          kp  320 kd 43.4 Kv_tot 1.64 kv0.0026 kff0.80 ki0.00038 | maxRe  -0.15 zeta 0.87 T 1.28 | gain 0.53-3.00 | box worst -0.13 frac 1.00
+ LQR410 S1                          kp  410 kd 52.3 Kv_tot 1.86 kv0.0026 kff0.80 ki0.00174 | maxRe  -0.48 zeta 0.87 T 1.06 | gain 0.51-3.00 | box worst -0.46 frac 1.00
+
+=== nonlinear plant N, 14 s, metrics after 6 s
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+CURRENT kd14 Kv1.24 ki.0015              1    1.83    -513..  +514   0.36     2.7        -2      -4   -0.6.. +0.6
+T1 kd18 Kv1.16 ki.0005                   1    1.01    -481..  +491   0.22     4.1        -2     -16   -0.3.. +0.4
+kp200 + LQR ratio kd27 Kv1.6             1    1.06    -705..  +691   0.15     6.1        -4     -23   -1.0.. +1.0
+LQR320 S1                                1    1.06   -1422.. +1417   0.08    12.5        +2      -3   -0.9.. +0.9
+LQR320 S2                                1    1.08   -1400.. +1400   0.08    12.3        -0     +12   -0.9.. +0.9
+LQR320 S3                                1    1.08   -1399.. +1398   0.08    12.2        +1     +47   -0.9.. +0.9
+LQR320 S4                                1    0.97   -1352.. +1347   0.08    12.5        -3     -11   -0.9.. +0.9
+LQR320 S5                                1    1.06   -1405.. +1408   0.08    12.4        +2     +54   -0.9.. +0.9
+LQR320 S6                                1    1.08   -1408.. +1403   0.08    12.4        -3      -6   -0.9.. +0.9
+LQR410 S1                                1    1.14   -1916.. +1908   0.07    14.2        -1      -8   -1.0.. +1.0
+
+=== nonlinear plant N with setpoint error +0.3 deg, 20 s
+case                                   alive pitch_pp  duty min..max   T(s)  flips/0.5s  drift c/s  travel  sp_off range
+CURRENT kd14 Kv1.24 ki.0015              1    1.85    -516..  +514   0.37     2.6        +0    -190   -0.4.. +0.9
+T1 kd18 Kv1.16 ki.0005                   1    1.00    -484..  +481   0.22     4.2        +3    -599   -0.1.. +0.7
+kp200 + LQR ratio kd27 Kv1.6             1    1.10    -712..  +681   0.16     6.0       -15    -572   -0.7.. +1.3
+LQR320 S1                                1    1.07   -1421.. +1415   0.08    12.5        -7    -515   -0.6.. +1.2
+LQR320 S2                                1    1.11   -1439.. +1357   0.08    12.3       -39   -1048   -0.6.. +1.2
+LQR320 S3                                1    1.13   -1411.. +1404   0.08    12.3       -12    -672   -0.6.. +1.2
+LQR320 S4                                1    1.00   -1373.. +1328   0.08    12.5       -20    -847   -0.6.. +1.2
+LQR320 S5                                1    1.08   -1458.. +1351   0.08    12.3       -62   -1505   -0.6.. +1.1
+LQR320 S6                                1    1.04   -1410.. +1379   0.08    12.4       -15    -720   -0.6.. +1.2
+LQR410 S1                                1    1.14   -1909.. +1915   0.07    14.3        -1    -185   -0.7.. +1.3
