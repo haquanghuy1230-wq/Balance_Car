@@ -1,4 +1,5 @@
 #include "balance.h"
+#include <math.h>
 
 
 static float absf(float x) { return x < 0 ? -x : x; }
@@ -61,6 +62,10 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
   /* falling forward (err > 0, rate > 0) -> drive forward to get the wheels under the car */
   float u = p->kp * b->err_deg + p->kd * b->rate_f;
   u += p->kff * b->speed;              /* the motor needs ~0.77 duty per counts/s just to hold its speed */
+  if (!isfinite(u)) {                  /* bad param (NaN/Inf over SWD): casting it to int is undefined */
+    b->state = BAL_TRIPPED;
+    return 0;
+  }
   if (u >= 1.0f)  u += (float)p->deadband;
   if (u <= -1.0f) u -= (float)p->deadband;
   if (u >  (float)p->duty_limit) u =  (float)p->duty_limit;

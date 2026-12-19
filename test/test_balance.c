@@ -1,6 +1,7 @@
 /* Host test for the balance controller logic. Build and run on the PC:
      gcc -std=c11 -Wall -I Inc test/test_balance.c Src/balance.c -o build/test_balance && build/test_balance */
 #include <assert.h>
+#include <math.h>
 #include <stdio.h>
 #include "balance.h"
 
@@ -98,6 +99,14 @@ int main(void)
   assert(f.speed < -398 && f.speed > -401);
   int32_t df = balance_step(&f, &F, 1, 0, W, -4, 1, 1);
   assert(df <= -199 && df >= -200);
+
+  /* non-finite output (e.g. a garbage float written over SWD) -> trip, never cast NaN to int */
+  bal_params_t N = P; N.kd = NAN;
+  bal_t n = { .state = BAL_ARMED };
+  assert(balance_step(&n, &N, 1, 0, W, 0, 1, 1) == 0 && n.state == BAL_TRIPPED);
+  N = P; N.kp = INFINITY;
+  n = (bal_t){ .state = BAL_ARMED };
+  assert(balance_step(&n, &N, 2, 0, W, 0, 1, 1) == 0 && n.state == BAL_TRIPPED);
 
   printf("test_balance: all checks passed\n");
   return 0;
