@@ -3,9 +3,11 @@
 
 #include "main.h"
 
-/* Hard duty limit (Counter Period 3599 = 100 %). 2160 = 60 %: at 40 % the ground runs
-   saturated on every swing (2026-11-29). shortcut: fixed cap, revisit after the fuse is fitted. */
-#define MOTOR_DUTY_MAX 2160
+/* Hard duty limit (Counter Period 3599 = 100 %). 2880 = 80 %: 60 % tops out at ~2500 counts/s
+   on the ground (run B, 2026-12-19); the controller default stays bal_p.duty_limit = 2160 and
+   70-80 % is only tried by writing duty_limit over SWD. 80 % = 10.1 V on the 12 V motors at
+   12.6 V. shortcut: fixed cap, revisit after the fuse is fitted. */
+#define MOTOR_DUTY_MAX 2880
 
 /* DRV8871 slow decay (brake during PWM off-time, more torque at low duty):
    duty > 0: IN1 = 1, IN2 = PWM low for duty  -> one way
