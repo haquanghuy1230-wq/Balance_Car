@@ -45,6 +45,7 @@
 #define GYRO_LSB_DPS    65.5f
 #define CF_ALPHA        0.997f /* tau ~1.7 s: wheel acceleration pulls the accel angle, 0.5 s was too short (report 2026-12-06) */
 #define RAD2DEG         57.29578f
+#define ARM_ACC_AGREE_DEG 3.0f /* arm only if CF pitch and accel pitch agree: a bad gyro bias offsets the CF */
 #define MPU_STARTUP_MS  100  /* MPU6050 power-up time before the first I2C access */
 #define MPU_INIT_TRIES  5
 #define MPU_RETRY_MS    50
@@ -98,6 +99,7 @@ volatile int32_t test_left, test_right, test_ms;
 
 /* Step 5 balance controller, driven over SWD. Safe defaults: disarmed, zero gains.
    bal_arm = 1 arms only if the car is held within arm_window_deg of the setpoint.
+   It also waits until pitch_deg and acc_pitch_deg agree within ARM_ACC_AGREE_DEG.
    Tripped (fall or sensor error) -> write bal_arm = 0, then 1 again to re-arm.
    While bal_arm != 0 any step-4 timed test is cancelled: tests only run disarmed. */
 volatile uint32_t reset_flags;     /* RCC_CSR at boot: bit26 PIN, 27 POR, 28 SW, 29 IWDG */
@@ -347,8 +349,10 @@ int main(void)
       bal_params_t p = bal_p;
       int32_t wheel_counts = (enc_left.delta < 0 ? -enc_left.delta : enc_left.delta)
                            + (enc_right.delta < 0 ? -enc_right.delta : enc_right.delta);
+      /* gate only the DISARMED -> ARMED step; an armed or tripped state is not affected */
+      int arm_ok = bal.state != BAL_DISARMED || fabsf(pitch - acc_pitch_deg) < ARM_ACC_AGREE_DEG;
       int32_t duty = balance_step(&bal, &p, pitch, rate_dps, wheel_counts,
-                                  enc_left.delta + enc_right.delta, bal_arm != 0, sensor_ok);
+                                  enc_left.delta + enc_right.delta, bal_arm != 0 && arm_ok, sensor_ok);
       int32_t applied = 0;
       if (bal_arm) {
         test_ms = 0;
