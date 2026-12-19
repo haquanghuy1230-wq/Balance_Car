@@ -97,15 +97,15 @@ motor_t mot_right = { .htim = &htim2, .ch_in1 = TIM_CHANNEL_2, .ch_in2 = TIM_CHA
    Motors run for test_ms and stop by themselves. Nothing moves after power-up or reset. */
 volatile int32_t test_left, test_right, test_ms;
 
-/* Step 5 balance controller, driven over SWD. Safe defaults: disarmed, zero gains.
+/* Step 5 balance controller. bal_arm = 1 at boot: stand-alone on battery, no SWD needed.
    bal_arm = 1 arms only if the car is held within arm_window_deg of the setpoint.
    It also waits until pitch_deg and acc_pitch_deg agree within ARM_ACC_AGREE_DEG.
-   Tripped (fall or sensor error) -> write bal_arm = 0, then 1 again to re-arm.
+   Tripped (fall or sensor error) -> reset, or write bal_arm = 0, then 1 again to re-arm.
    While bal_arm != 0 any step-4 timed test is cancelled: tests only run disarmed. */
 volatile uint32_t reset_flags;     /* RCC_CSR at boot: bit26 PIN, 27 POR, 28 SW, 29 IWDG */
 volatile uint32_t loop_cycles_max;  /* worst 5 ms control step, CPU cycles (72 per us) */
 volatile uint32_t print_cycles_max; /* worst printf block, CPU cycles */
-volatile int32_t bal_arm;
+volatile int32_t bal_arm = 1; /* still gated: arm window, CF/accel agreement, gyro cal first */
 /* ground-tuned 2026-12-12 without cable support (runs 31-49, research_notes/.../data):
    - total speed gain kp*kv + kff must beat the motor's ~0.77 duty per counts/s (back-EMF,
      wheels-up), else the car runs away (runs 31-35); kff carries most of it so the sp_lim
