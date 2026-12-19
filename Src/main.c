@@ -117,8 +117,8 @@ volatile int32_t bal_arm = 1; /* still gated: arm window, CF/accel agreement, gy
      gearbox-backlash jitter (pitch sd 0.80 -> 0.38/0.43 deg); kv 0.0018 was worse (run 57) */
 volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
                                 .kv = 0.0020f, .ki = 0.0015f, .sp_lim_deg = 5, .kff = 0.8f,
-                                .arm_window_deg = 8, .trip_deg = 25, .duty_limit = 2160,
-                                /* 60 %; MOTOR_DUTY_MAX (80 %) is the hard cap for SWD tests */
+                                .arm_window_deg = 8, .trip_deg = 25, .duty_limit = 2520,
+                                /* 70 % for stand-alone push tests (run B70b); MOTOR_DUTY_MAX (80 %) is the hard cap */
                                 /* deadband 100: wheels-up log showed no motion below ~|100| duty */
                                 .deadband = 100,
                                 /* stall: >= 30 % duty with <= 1 count per 5 ms for 0.5 s -> TRIPPED */
