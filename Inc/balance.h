@@ -11,6 +11,14 @@ typedef enum {
   BAL_TRIPPED  = 2,  /* fell over, stalled or sensor error; motors coast until the arm request is cleared */
 } bal_state_t;
 
+typedef enum {           /* why the controller last went TRIPPED, cleared on disarm */
+  BAL_TRIP_NONE   = 0,
+  BAL_TRIP_ANGLE  = 1,   /* |pitch - setpoint| > trip_deg */
+  BAL_TRIP_STALL  = 2,   /* high duty, wheels not turning */
+  BAL_TRIP_SENSOR = 3,   /* sensor_ok == 0 */
+  BAL_TRIP_NAN    = 4,   /* non-finite output (bad parameter) */
+} bal_trip_t;
+
 typedef struct {
   float kp;              /* duty per degree of error */
   float kd;              /* duty per deg/s of pitch rate */
@@ -35,6 +43,7 @@ typedef struct {
 
 typedef struct {
   bal_state_t state;
+  bal_trip_t trip_cause;
   float err_deg;         /* pitch - (setpoint + sp_off) */
   int32_t duty;          /* last output, + = drive both wheels forward */
   int32_t stall_count;

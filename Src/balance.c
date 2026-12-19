@@ -5,8 +5,17 @@
 static float absf(float x) { return x < 0 ? -x : x; }
 static float clampf(float x, float lim) { return x > lim ? lim : (x < -lim ? -lim : x); }
 
+static int32_t trip(bal_t *b, bal_trip_t cause)
+{
+  b->state = BAL_TRIPPED;
+  b->trip_cause = cause;
+  b->duty = 0;
+  return 0;
+}
+
 static void reset_speed_loop(bal_t *b)
 {
+  b->trip_cause = BAL_TRIP_NONE;
   b->stall_count = 0;
   b->speed = 0;
   b->travel = 0;
@@ -26,10 +35,7 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
     reset_speed_loop(b);
     return 0;
   }
-  if (!sensor_ok) {
-    b->state = BAL_TRIPPED;
-    return 0;
-  }
+  if (!sensor_ok) return trip(b, BAL_TRIP_SENSOR);
 
   switch (b->state) {
   case BAL_DISARMED:
@@ -44,10 +50,7 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
     break;
   }
 
-  if (absf(e0) > p->trip_deg) {
-    b->state = BAL_TRIPPED;
-    return 0;
-  }
+  if (absf(e0) > p->trip_deg) return trip(b, BAL_TRIP_ANGLE);
 
   /* speed loop: moving forward -> lower the setpoint (lean back) to brake */
   float v = 0.5f * (float)wheel_delta / BAL_DT_S;
@@ -62,10 +65,7 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
   /* falling forward (err > 0, rate > 0) -> drive forward to get the wheels under the car */
   float u = p->kp * b->err_deg + p->kd * b->rate_f;
   u += p->kff * b->speed;              /* the motor needs ~0.77 duty per counts/s just to hold its speed */
-  if (!isfinite(u)) {                  /* bad param (NaN/Inf over SWD): casting it to int is undefined */
-    b->state = BAL_TRIPPED;
-    return 0;
-  }
+  if (!isfinite(u)) return trip(b, BAL_TRIP_NAN);  /* bad param (NaN/Inf over SWD): casting it to int is undefined */
   if (absf(u) >= 1.0f) {
     float db = (float)p->deadband;
     if (absf(u) < p->db_ramp) db *= absf(u) / p->db_ramp;  /* no +-deadband jump when u changes sign */
@@ -78,10 +78,7 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
   /* high duty but the wheels hardly turn -> stalled (e.g. car leaning on something) */
   int32_t mag = duty < 0 ? -duty : duty;
   if (mag >= p->stall_duty && wheel_counts <= p->stall_counts) {
-    if (++b->stall_count >= p->stall_steps) {
-      b->state = BAL_TRIPPED;
-      return 0;
-    }
+    if (++b->stall_count >= p->stall_steps) return trip(b, BAL_TRIP_STALL);
   } else {
     b->stall_count = 0;
   }

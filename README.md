@@ -6,7 +6,7 @@ Firmware cho xe tự cân bằng hai bánh (con lắc ngược trên bánh xe), 
 - Đọc tốc độ hai bánh bằng encoder.
 - Điều khiển hai động cơ DC qua driver DRV8871 bằng bộ PD (có sẵn tùy chọn vòng tốc độ), chạy ở 200 Hz.
 
-Tham số được đọc và ghi lúc đang chạy qua SWD (ST-Link). Firmware có bộ ghi log 8 s trong RAM để phân tích từng lượt chạy.
+Tham số được đọc và ghi lúc đang chạy qua SWD (ST-Link). Firmware có bộ ghi log 5 s trong RAM để phân tích từng lượt chạy.
 
 ## Phần cứng
 
@@ -100,7 +100,7 @@ build/test_balance          # in "test_balance: all checks passed"
      | `bal` | Trạng thái: 0 DISARMED, 1 ARMED, 2 TRIPPED. Ngã quá 25°, kẹt động cơ hoặc lỗi cảm biến thì chuyển sang TRIPPED. Ghi `bal_arm` = 0 rồi 1 để arm lại |
      | `bal_p` | Tham số `bal_params_t` (kp, kd, setpoint, kv, ki, kff, deadband…), sửa được lúc đang chạy. Sau reset, các tham số về lại giá trị mặc định trong `main.c` |
      | `test_left`, `test_right`, `test_ms` | Chạy thử động cơ có hẹn giờ. Chỉ chạy khi xe đang disarm |
-     | `log_start` | Bộ ghi log 1600 mẫu × 5 ms (8 s) vào `log_buf`: 1 = ghi ngay; 2 = ghi khi lệch quá 6°; 3 = giữ 8 s cuối của một lượt arm. Ghi xong thì `log_mode` = 0 |
+     | `log_start` | Bộ ghi log 1000 mẫu × 5 ms (5 s, 16 byte/mẫu: pitch, acc_pitch, rate_f, speed, travel, duty, encoder, trạng thái + lý do trip, stall_count) vào `log_buf`: 1 = ghi ngay; 2 = ghi khi lệch quá 6°; 3 = giữ 5 s cuối của một lượt arm. Đọc bằng `log_read.sh read NAME` (giải mã: `research_notes/tuning-report/log16.py`). Ghi xong thì `log_mode` = 0 |
      | `pitch_deg`, `rate_dps`, `reset_flags`, `loop_cycles_max` | Dữ liệu để theo dõi và chẩn đoán |
 4. **Tham số mặc định** (đã chỉnh trên sàn ngày 2026-12-06): kp 150, kd 12, setpoint 3.2°, deadband 100, kv = ki = kff = 0 (chỉ PD), duty tối đa 2160/3600 (60 %).
 

@@ -40,14 +40,17 @@ int main(void)
 
   /* past the trip angle -> TRIPPED, motors off, stays off even back upright */
   assert(balance_step(&b, &P, 1 + 26, 0, W, 0, 1, 1) == 0 && b.state == BAL_TRIPPED);
+  assert(b.trip_cause == BAL_TRIP_ANGLE);
   assert(balance_step(&b, &P, 1, 0, W, 0, 1, 1) == 0 && b.state == BAL_TRIPPED);
 
   /* clearing the arm request resets to DISARMED; re-arm works */
   assert(balance_step(&b, &P, 1, 0, W, 0, 0, 1) == 0 && b.state == BAL_DISARMED);
   assert(balance_step(&b, &P, 1, 0, W, 0, 1, 1) == 0 && b.state == BAL_ARMED);
+  assert(b.trip_cause == BAL_TRIP_NONE);  /* cleared on disarm */
 
   /* sensor failure while armed -> TRIPPED */
   assert(balance_step(&b, &P, 1, 0, W, 0, 1, 0) == 0 && b.state == BAL_TRIPPED);
+  assert(b.trip_cause == BAL_TRIP_SENSOR);
 
   /* deadband: added in the direction of the output, zero stays zero */
   bal_params_t D = P; D.deadband = 100;
@@ -68,6 +71,7 @@ int main(void)
   assert(balance_step(&s, &P, 1 + 10, 0, 0, 0, 1, 1) == 720 && s.stall_count == 1);
   assert(balance_step(&s, &P, 1 + 10, 0, 1, 0, 1, 1) == 720 && s.stall_count == 2);
   assert(balance_step(&s, &P, 1 + 10, 0, 0, 0, 1, 1) == 0 && s.state == BAL_TRIPPED);
+  assert(s.trip_cause == BAL_TRIP_STALL);
   /* wheels turning, or low duty, resets the stall counter */
   bal_t s2 = { .state = BAL_ARMED };
   balance_step(&s2, &P, 1 + 10, 0, 0, 0, 1, 1);
@@ -110,6 +114,7 @@ int main(void)
   bal_params_t N = P; N.kd = NAN;
   bal_t n = { .state = BAL_ARMED };
   assert(balance_step(&n, &N, 1, 0, W, 0, 1, 1) == 0 && n.state == BAL_TRIPPED);
+  assert(n.trip_cause == BAL_TRIP_NAN);
   N = P; N.kp = INFINITY;
   n = (bal_t){ .state = BAL_ARMED };
   assert(balance_step(&n, &N, 2, 0, W, 0, 1, 1) == 0 && n.state == BAL_TRIPPED);

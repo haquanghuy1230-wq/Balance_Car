@@ -129,24 +129,32 @@ volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
                                 .db_ramp = 100 };
 bal_t bal = { .state = BAL_DISARMED };
 
-/* 8 s ring logger at the control rate, commanded over SWD with log_start:
+/* 5 s ring logger at the control rate, commanded over SWD with log_start:
      1 = record LOG_N samples from now;
      2 = keep recording into the ring, and once |pitch - setpoint| > LOG_TRIG_DEG keep
          LOG_PRE samples before the trigger and stop LOG_N - LOG_PRE samples after it;
      3 = keep recording into the ring; when an armed run ends (TRIPPED or disarmed) the
-         trigger is set there and LOG_POST more samples are kept -> the last ~8 s of the run.
+         trigger is set there and LOG_POST more samples are kept -> the last ~5 s of the run.
    Done when log_mode = 0. Chronological order: sample k = log_buf[(log_w - LOG_N + k) % LOG_N]
    (k from max(0, LOG_N - log_w)); the trigger is at k = log_trig - (log_w - LOG_N). */
 #define LOG_TRIG_DEG 6.0f
 #define LOG_PRE      40   /* 200 ms before the trigger */
+/* 16 bytes, struct '<hhhhhhbbBB' in Python. P, D, FF and sp_off are recomputed offline:
+   sp_off = clamp(-(kv*speed + ki*travel), sp_lim), P = kp*(pitch - setpoint - sp_off),
+   D = kd*rate_f, FF = kff*speed (see research_notes/tuning-report/log16.py). */
 typedef struct {
-  int16_t pitch_cdeg;  /* pitch, 0.01 deg */
+  int16_t pitch_cdeg;  /* CF pitch, 0.01 deg */
+  int16_t acc_cdeg;    /* accelerometer pitch, 0.01 deg */
+  int16_t rate_ddps;   /* bal.rate_f (D-term rate), 0.1 deg/s */
+  int16_t speed;       /* bal.speed, filtered wheel speed, counts/s */
+  int16_t travel;      /* bal.travel, speed-loop integral, counts */
   int16_t duty;        /* duty applied to the motors (before per-motor sign) */
   int8_t  dl, dr;      /* encoder counts in this 5 ms step, left / right */
-  uint8_t state;       /* bal_state_t */
-  int8_t  sp_off;      /* speed-loop setpoint offset, 0.1 deg */
+  uint8_t state;       /* bits 0-1 bal_state_t, bits 2-4 bal_trip_t */
+  uint8_t stall;       /* bal.stall_count, saturated at 255 */
 } log_rec_t;
-#define LOG_N    1600
+_Static_assert(sizeof(log_rec_t) == 16, "log record layout is read by the PC scripts");
+#define LOG_N    1000
 #define LOG_POST 20   /* 100 ms after the end of the run */
 log_rec_t log_buf[LOG_N];
 volatile int32_t log_start;        /* command, cleared by the firmware */
@@ -173,6 +181,11 @@ static void MX_USART1_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+/* float -> int16 for the log, saturated: an out-of-range float-to-int cast is undefined */
+static int16_t sat16(float x)
+{
+  return x >= 32767.0f ? 32767 : (x > -32768.0f ? (int16_t)x : -32768);  /* NaN -> -32768 */
+}
 /* STM32F1 errata ES096 2.8.7 "I2C analog filter may provide wrong value, locking BUSY flag
    and preventing master mode entry". Workaround steps 1-13, in that order, I2C clock kept on.
    I2C2: PB10 = SCL, PB11 = SDA. */
@@ -382,12 +395,16 @@ int main(void)
       }
       if (log_mode) {
         log_rec_t *r = &log_buf[log_w % LOG_N];
-        r->pitch_cdeg = (int16_t)(pitch * 100);
+        r->pitch_cdeg = sat16(pitch * 100);
+        r->acc_cdeg = sat16(acc_pitch_deg * 100);
+        r->rate_ddps = sat16(bal.rate_f * 10);
+        r->speed = sat16(bal.speed);
+        r->travel = sat16(bal.travel);
         r->duty = (int16_t)applied;
         r->dl = (int8_t)enc_left.delta;    /* max ~23 counts / 5 ms at full speed */
         r->dr = (int8_t)enc_right.delta;
-        r->state = (uint8_t)bal.state;
-        r->sp_off = (int8_t)(bal.sp_off_deg * 10);  /* within +-30 by sp_lim (<= 12.7 deg fits) */
+        r->state = (uint8_t)(bal.state | (bal.trip_cause << 2));
+        r->stall = (uint8_t)(bal.stall_count > 255 ? 255 : bal.stall_count);
         if (log_mode == 2 && fabsf(pitch - p.setpoint_deg) > LOG_TRIG_DEG) {
           log_trig = log_w;
           log_stop_at = log_w + (LOG_N - LOG_PRE);
