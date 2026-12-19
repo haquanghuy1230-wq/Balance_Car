@@ -148,7 +148,7 @@ typedef struct {
   int16_t rate_ddps;   /* bal.rate_f (D-term rate), 0.1 deg/s */
   int16_t speed;       /* bal.speed, filtered wheel speed, counts/s */
   int16_t travel;      /* bal.travel, speed-loop integral, counts */
-  int16_t duty;        /* duty applied to the motors (before per-motor sign) */
+  int16_t duty;        /* duty the motors got, after the MOTOR_DUTY_MAX clamp (before per-motor sign) */
   int8_t  dl, dr;      /* encoder counts in this 5 ms step, left / right */
   uint8_t state;       /* bits 0-1 bal_state_t, bits 2-4 bal_trip_t */
   uint8_t stall;       /* bal.stall_count, saturated at 255 */
@@ -371,14 +371,12 @@ int main(void)
       int32_t applied = 0;
       if (bal_arm) {
         test_ms = 0;
-        motor_set(&mot_left, duty);
+        applied = motor_set(&mot_left, duty);  /* logged after the MOTOR_DUTY_MAX clamp */
         motor_set(&mot_right, duty);
-        applied = duty;
       } else if (test_ms > 0) {
         test_ms -= LOOP_PERIOD_MS;
-        motor_set(&mot_left, test_left);
+        applied = motor_set(&mot_left, test_left);
         motor_set(&mot_right, test_right);
-        applied = test_left;
       } else {
         test_ms = 0;
         motor_set(&mot_left, 0);

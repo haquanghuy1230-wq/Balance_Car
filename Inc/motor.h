@@ -18,6 +18,6 @@ typedef struct {
 } motor_t;
 
 HAL_StatusTypeDef motor_start(motor_t *m);  /* starts PWM with 0 % duty (coast) */
-void motor_set(motor_t *m, int32_t duty);    /* -MOTOR_DUTY_MAX .. +MOTOR_DUTY_MAX, clamped */
+int32_t motor_set(motor_t *m, int32_t duty); /* clamped to +-MOTOR_DUTY_MAX, returns the duty applied */
 
 #endif
