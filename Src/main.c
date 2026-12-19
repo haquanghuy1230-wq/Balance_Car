@@ -404,14 +404,17 @@ int main(void)
     }
     if (now - t_print >= PRINT_PERIOD_MS) {
       t_print += PRINT_PERIOD_MS;
-      uint32_t c0 = DWT->CYCCNT;
-      if (mpu_read_status == HAL_OK)
-        printf("%d,%d,%d,%ld,%ld\r\n", (int)(pitch * 100), (int)(acc_pitch_deg * 100), (int)(rate_dps * 100),
-               (long)enc_left.pos, (long)enc_right.pos);
-      else
-        printf("# I2C read error\r\n");
-      uint32_t c = DWT->CYCCNT - c0;
-      if (c > print_cycles_max) print_cycles_max = c;
+      /* blocking UART (~2.3 ms/line) delays the next control step: print only while disarmed */
+      if (bal_arm == 0) {
+        uint32_t c0 = DWT->CYCCNT;
+        if (mpu_read_status == HAL_OK)
+          printf("%d,%d,%d,%ld,%ld\r\n", (int)(pitch * 100), (int)(acc_pitch_deg * 100), (int)(rate_dps * 100),
+                 (long)enc_left.pos, (long)enc_right.pos);
+        else
+          printf("# I2C read error\r\n");
+        uint32_t c = DWT->CYCCNT - c0;
+        if (c > print_cycles_max) print_cycles_max = c;
+      }
     }
   }
   /* USER CODE END 3 */
