@@ -124,7 +124,9 @@ volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
                                 .stall_duty = 1080, .stall_counts = 1, .stall_steps = 100,
                                 /* filters (were #defines, now RAM-tunable for jitter tests):
                                    rate 25 Hz IIR; speed tau ~20 ms (0.05 added lag in the 1-2 s swing band) */
-                                .rate_alpha = 0.44f, .speed_alpha = 0.2f };
+                                .rate_alpha = 0.44f, .speed_alpha = 0.2f,
+                                /* 0 = full deadband step at u = +-1; > 0 softens it (jitter test, runs 66-68) */
+                                .db_ramp = 0 };
 bal_t bal = { .state = BAL_DISARMED };
 
 /* 8 s ring logger at the control rate, commanded over SWD with log_start:

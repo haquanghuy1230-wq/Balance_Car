@@ -56,6 +56,12 @@ int main(void)
   assert(balance_step(&c, &D, 1 - 0.5f, 0, W, 0, 1, 1) == -150);
   assert(balance_step(&c, &D, 1, 0, W, 0, 1, 1) == 0);
   assert(balance_step(&c, &D, 1 + 7, 0, W, 0, 1, 1) == 720);       /* 800 clamped, not 900 */
+  /* soft deadband: below |u| = db_ramp only a proportional share is added, no +-100 jump at 0 */
+  D.db_ramp = 20;
+  assert(balance_step(&c, &D, 1 + 0.1f, 0, W, 0, 1, 1) == 60);    /* 10 + 100 * 10/20 */
+  assert(balance_step(&c, &D, 1 - 0.1f, 0, W, 0, 1, 1) == -60);
+  assert(balance_step(&c, &D, 1 + 0.5f, 0, W, 0, 1, 1) == 150);   /* above the ramp: full deadband */
+  assert(balance_step(&c, &D, 1, 0, W, 0, 1, 1) == 0);
 
   /* stall: high duty with wheels not turning for stall_steps steps -> TRIPPED */
   bal_t s = { .state = BAL_ARMED };

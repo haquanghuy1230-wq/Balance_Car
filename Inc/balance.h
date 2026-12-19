@@ -30,6 +30,7 @@ typedef struct {
   float kff;             /* back-EMF feedforward: duty per (counts/s) of filtered wheel speed, 0 = off */
   float rate_alpha;      /* D-term low-pass per step, 1 = raw gyro (MPU DLPF still filters), 0.44 = 25 Hz */
   float speed_alpha;     /* wheel-speed low-pass per step, 0.2 = tau ~20 ms */
+  float db_ramp;         /* soft deadband: below |u| = db_ramp add deadband * |u| / db_ramp, 0 = full step */
 } bal_params_t;
 
 typedef struct {

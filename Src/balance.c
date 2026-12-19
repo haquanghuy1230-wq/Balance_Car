@@ -66,8 +66,11 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
     b->state = BAL_TRIPPED;
     return 0;
   }
-  if (u >= 1.0f)  u += (float)p->deadband;
-  if (u <= -1.0f) u -= (float)p->deadband;
+  if (absf(u) >= 1.0f) {
+    float db = (float)p->deadband;
+    if (absf(u) < p->db_ramp) db *= absf(u) / p->db_ramp;  /* no +-deadband jump when u changes sign */
+    u += u > 0 ? db : -db;
+  }
   if (u >  (float)p->duty_limit) u =  (float)p->duty_limit;
   if (u < -(float)p->duty_limit) u = -(float)p->duty_limit;
   int32_t duty = (int32_t)u;
