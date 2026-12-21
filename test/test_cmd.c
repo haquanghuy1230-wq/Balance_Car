@@ -86,6 +86,22 @@ int main(void)
     }
     assert(feed(&q, "V-0 T0\n") == 1 && q.v == 0);   /* still accepted: -?digits */
   }
+  /* dropped bytes must not splice (lost marker): "V1" stored, "2 T3\n" dropped on a full ring,
+     then "4 T4\n" arrives -> without the marker the parser would see V14 T4 */
+  {
+    cmd_rx_t rx = {0};
+    cmd_parser_t q = {0};
+    uint8_t c;
+    int r = 0;
+    for (int i = 0; i < CMD_RX_SIZE - 3; i++) cmd_rx_put(&rx, '\n', 0);
+    put_str(&rx, "V1");                       /* ring now full (CMD_RX_SIZE - 1 bytes) */
+    assert(!cmd_rx_put(&rx, '2', 0));
+    put_str(&rx, " T3\n");                     /* dropped too */
+    while (cmd_rx_get(&rx, &c)) cmd_feed(&q, (char)c);
+    put_str(&rx, "4 T4\n");
+    while (cmd_rx_get(&rx, &c)) { int k = cmd_feed(&q, (char)c); if (k) r = k; }
+    assert(r == -1 && q.v != 14);
+  }
   printf("test_cmd: all checks passed\n");
   return 0;
 }
