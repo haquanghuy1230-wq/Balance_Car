@@ -395,7 +395,7 @@ int main(void)
       /* gate only the DISARMED -> ARMED step; an armed or tripped state is not affected */
       int arm_ok = bal.state != BAL_DISARMED || fabsf(pitch - acc_pitch_deg) < ARM_ACC_AGREE_DEG;
       int32_t duty = balance_step(&bal, &p, pitch, rate_dps, wheel_counts,
-                                  enc_left.delta + enc_right.delta, bal_arm != 0 && arm_ok, sensor_ok);
+                                  enc_left.delta + enc_right.delta, bal_arm != 0 && arm_ok, sensor_ok, 0);
       int32_t applied = 0;
       if (bal_arm) {
         test_ms = 0;

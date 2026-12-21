@@ -30,8 +30,8 @@ typedef struct {
   int32_t stall_duty;    /* |duty| at or above this ...                                */
   int32_t stall_counts;  /* ... with at most this many encoder counts per step (both wheels) */
   int32_t stall_steps;   /* ... for this many consecutive steps -> TRIPPED (motor stalled) */
-  /* speed loop (cascade): setpoint offset = -(kv * speed + ki * integral of speed), clamped to
-     +-sp_lim_deg. Moving forward -> target leans back -> the car brakes. */
+  /* speed loop (cascade): setpoint offset = -(kv * (speed - v_ref) + ki * integral of the same),
+     clamped to +-sp_lim_deg. Faster than v_ref -> target leans back -> the car brakes. */
   float kv;              /* deg per (counts/s), speed = mean of both wheels, filtered */
   float ki;              /* deg per count of travel (0 = only hold speed at zero) */
   float sp_lim_deg;      /* max |setpoint offset| */
@@ -39,6 +39,7 @@ typedef struct {
   float rate_alpha;      /* D-term low-pass per step, 1 = raw gyro (MPU DLPF still filters), 0.44 = 25 Hz */
   float speed_alpha;     /* wheel-speed low-pass per step, 0.2 = tau ~20 ms */
   float db_ramp;         /* soft deadband: below |u| = db_ramp add deadband * |u| / db_ramp, 0 = full step */
+  float v_slew;          /* max change of v_ref, counts/s per s (both ways); 0 = v_ref stays 0 */
 } bal_params_t;
 
 typedef struct {
@@ -48,18 +49,22 @@ typedef struct {
   int32_t duty;          /* last output, + = drive both wheels forward */
   int32_t stall_count;
   float speed;           /* filtered wheel speed, counts/s, + = forward */
-  float travel;          /* integral of speed since arming, counts */
+  float travel;          /* integral of (speed - v_ref) since arming, counts */
   float sp_off_deg;      /* setpoint offset from the speed loop */
   float rate_f;          /* pitch rate low-passed (~25 Hz) for the D term, deg/s */
+  float v_ref;           /* speed target after the v_slew ramp, counts/s; 0 unless ARMED (last: keeps offsets) */
 } bal_t;
 
 /* One control step (BAL_DT_S). pitch: + = tilted forward; rate: + = pitching forward.
    wheel_counts: |left| + |right| encoder counts in the last step (stall check).
    wheel_delta: left + right signed counts in the last step, + = forward (speed loop).
    arm_request: 0/1 from the user; sensor_ok: 0 forces TRIPPED. Returns the duty to apply.
+   v_target: wanted speed, counts/s, + = forward; v_ref ramps to it at v_slew while ARMED and
+   restarts from 0 on arming, disarm and trip. Only the kv/ki loop uses v_ref (kff uses speed).
    Arming and tripping use the plain setpoint, the PD uses setpoint + sp_off. */
 #define BAL_DT_S 0.005f
 int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
-                     int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok);
+                     int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok,
+                     float v_target);
 
 #endif

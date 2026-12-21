@@ -10,6 +10,7 @@ static int32_t trip(bal_t *b, bal_trip_t cause)
   b->state = BAL_TRIPPED;
   b->trip_cause = cause;
   b->duty = 0;
+  b->v_ref = 0;
   return 0;
 }
 
@@ -20,10 +21,12 @@ static void reset_speed_loop(bal_t *b)
   b->speed = 0;
   b->travel = 0;
   b->sp_off_deg = 0;
+  b->v_ref = 0;                        /* a held button never makes the car lunge at arming */
 }
 
 int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
-                     int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok)
+                     int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok,
+                     float v_target)
 {
   b->rate_f += p->rate_alpha * (rate_dps - b->rate_f);  /* runs while disarmed too, so it is settled at arming */
   float e0 = pitch_deg - p->setpoint_deg;  /* plain error, for arming and tripping */
@@ -52,14 +55,18 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
 
   if (absf(e0) > p->trip_deg) return trip(b, BAL_TRIP_ANGLE);
 
-  /* speed loop: moving forward -> lower the setpoint (lean back) to brake */
+  /* speed target ramp, same rate up and down */
+  b->v_ref += clampf(v_target - b->v_ref, p->v_slew * BAL_DT_S);
+
+  /* speed loop: faster than v_ref -> lower the setpoint (lean back) to brake */
   float v = 0.5f * (float)wheel_delta / BAL_DT_S;
   b->speed += p->speed_alpha * (v - b->speed);
+  float ev = b->speed - b->v_ref;
   if (p->ki != 0.0f) {                 /* anti-windup: integral alone never exceeds the limit */
-    b->travel += b->speed * BAL_DT_S;
+    b->travel += ev * BAL_DT_S;
     b->travel = clampf(b->travel, p->sp_lim_deg / absf(p->ki));
   }
-  b->sp_off_deg = clampf(-(p->kv * b->speed + p->ki * b->travel), p->sp_lim_deg);
+  b->sp_off_deg = clampf(-(p->kv * ev + p->ki * b->travel), p->sp_lim_deg);
   b->err_deg = e0 - b->sp_off_deg;
 
   /* falling forward (err > 0, rate > 0) -> drive forward to get the wheels under the car */
