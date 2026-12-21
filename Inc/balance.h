@@ -67,4 +67,9 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
                      int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok,
                      float v_target);
 
+/* Turning on top of the balance duty: left = duty + turn, right = duty - turn, + = forward.
+   turn = turn_cmd clamped to duty_limit - |duty|, so the mean of both wheels (the balancing
+   part) stays exactly duty and neither wheel exceeds duty_limit: balance has priority. */
+void balance_turn(int32_t duty, int32_t turn_cmd, int32_t duty_limit, int32_t *left, int32_t *right);
+
 #endif

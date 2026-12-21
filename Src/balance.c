@@ -24,6 +24,15 @@ static void reset_speed_loop(bal_t *b)
   b->v_ref = 0;                        /* a held button never makes the car lunge at arming */
 }
 
+void balance_turn(int32_t duty, int32_t turn_cmd, int32_t duty_limit, int32_t *left, int32_t *right)
+{
+  int32_t room = duty_limit - (duty < 0 ? -duty : duty);
+  if (room < 0) room = 0;
+  int32_t turn = turn_cmd > room ? room : (turn_cmd < -room ? -room : turn_cmd);
+  *left = duty + turn;
+  *right = duty - turn;
+}
+
 int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
                      int32_t wheel_counts, int32_t wheel_delta, int arm_request, int sensor_ok,
                      float v_target)

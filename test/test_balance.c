@@ -162,6 +162,22 @@ int main(void)
   for (int i = 0; i < 400; i++) balance_step(&tr, &T, 1, 0, W, 8, 1, 1, 800);  /* 800 counts/s, 2 s */
   assert(tr.travel > 0 && tr.travel < 250);      /* only the ramp lag (~190), not 1600 counts */
 
+  /* turning: balance has priority, the wheel mean stays duty, no wheel exceeds duty_limit */
+  int32_t L, Rw;
+  balance_turn(0, 300, 2520, &L, &Rw);       assert(L == 300 && Rw == -300);
+  balance_turn(1000, -300, 2520, &L, &Rw);   assert(L == 700 && Rw == 1300);
+  balance_turn(2400, 300, 2520, &L, &Rw);    assert(L == 2520 && Rw == 2280);   /* turn cut to 120 */
+  balance_turn(-2400, 300, 2520, &L, &Rw);   assert(L == -2280 && Rw == -2520);
+  balance_turn(2400, -300, 2520, &L, &Rw);   assert(L == 2280 && Rw == 2520);
+  balance_turn(2520, 300, 2520, &L, &Rw);    assert(L == 2520 && Rw == 2520);   /* no room: no turn */
+  balance_turn(-2520, -300, 2520, &L, &Rw);  assert(L == -2520 && Rw == -2520);
+  balance_turn(3000, 300, 2520, &L, &Rw);    assert(L == 3000 && Rw == 3000);   /* duty over the limit: no turn added */
+  for (int32_t d = -2520; d <= 2520; d += 40)
+    for (int32_t t = -300; t <= 300; t += 150) {
+      balance_turn(d, t, 2520, &L, &Rw);
+      assert(L + Rw == 2 * d && L <= 2520 && L >= -2520 && Rw <= 2520 && Rw >= -2520);
+    }
+
   printf("test_balance: all checks passed\n");
   return 0;
 }
