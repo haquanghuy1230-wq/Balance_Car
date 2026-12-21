@@ -7,7 +7,7 @@
    (esp32/src/main.cpp). Pure parser, no HAL: unit-tested on the PC by test/test_cmd.c. */
 typedef struct {
   char buf[24];
-  uint8_t n;         /* chars in buf; > sizeof buf - 1 = line too long, skipped to '\n' */
+  uint8_t n;         /* chars in buf; sizeof buf + 1 = line too long, skipped to '\n' */
   int8_t v, t;       /* last valid command */
 } cmd_parser_t;
 

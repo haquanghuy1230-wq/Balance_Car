@@ -1,28 +1,40 @@
 #include "cmd.h"
-#include <stdlib.h>
 
-static int clamp100(long x) { return x > 100 ? 100 : (x < -100 ? -100 : (int)x); }
+/* "-?digits" at *s (before end) -> value clamped to +-100, *s moved past it; 0 if no digit */
+static int parse_num(const char **s, const char *end, int *out)
+{
+  const char *p = *s;
+  int neg = p < end && *p == '-';
+  p += neg;
+  if (p == end || *p < '0' || *p > '9') return 0;
+  long x = 0;
+  for (; p < end && *p >= '0' && *p <= '9'; p++) if (x <= 100) x = x * 10 + (*p - '0');
+  if (x > 100) x = 100;
+  *out = (int)(neg ? -x : x);
+  *s = p;
+  return 1;
+}
 
 int cmd_feed(cmd_parser_t *p, char c)
 {
   if (c != '\n' && c != '\r') {
-    if (p->n < sizeof p->buf - 1) p->buf[p->n] = c;
-    if (p->n < sizeof p->buf) p->n++;  /* stops at sizeof buf = overflow marker */
+    if (p->n < sizeof p->buf) p->buf[p->n] = c;
+    if (p->n <= sizeof p->buf) p->n++;   /* sizeof buf + 1 = overflow marker */
     return 0;
   }
-  if (p->n == 0) return 0;             /* empty line, e.g. the '\n' after a '\r' */
-  int ok = p->n < sizeof p->buf;
-  p->buf[ok ? p->n : 0] = '\0';
+  if (p->n == 0) return 0;               /* empty line, e.g. the '\n' after a '\r' */
+  unsigned n = p->n;
   p->n = 0;
-  char *e;
-  if (!ok || p->buf[0] != 'V') return -1;
-  long v = strtol(p->buf + 1, &e, 10);
-  if (e == p->buf + 1 || e[0] != ' ' || e[1] != 'T') return -1;
-  char *t0 = e + 2;
-  long t = strtol(t0, &e, 10);
-  if (e == t0 || *e != '\0') return -1;
-  p->v = (int8_t)clamp100(v);
-  p->t = (int8_t)clamp100(t);
+  if (n > sizeof p->buf) return -1;      /* too long */
+  /* exactly "V<-?digits> T<-?digits>": no spaces, '+' or 0 bytes anywhere else */
+  const char *s = p->buf, *end = p->buf + n;
+  int v, t;
+  if (*s++ != 'V' || !parse_num(&s, end, &v)) return -1;
+  if (end - s < 2 || s[0] != ' ' || s[1] != 'T') return -1;
+  s += 2;
+  if (!parse_num(&s, end, &t) || s != end) return -1;
+  p->v = (int8_t)v;
+  p->t = (int8_t)t;
   return 1;
 }
 

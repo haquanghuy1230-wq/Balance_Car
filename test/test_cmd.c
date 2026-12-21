@@ -69,6 +69,23 @@ int main(void)
     while (cmd_rx_get(&rx, &c)) { int k = cmd_feed(&q, (char)c); if (k) r = k; }
     assert(r == 1 && q.v == 20);
   }
+  /* strict format (review 3): only "V<-?digits> T<-?digits>" */
+  {
+    cmd_parser_t q = {0};
+    const char *bad[] = { "V 5 T5\n", "V5  T5\n", "V5 T 5\n", "V+5 T5\n", "V5 T+5\n", "V5 T5 \n",
+                          " V5 T5\n", "V- T5\n", "V5 T-\n", "V--5 T5\n", "V5 t5\n" };
+    for (unsigned i = 0; i < sizeof bad / sizeof bad[0]; i++) assert(feed(&q, bad[i]) == -1);
+    /* a 0 byte (UART error marker or a break) anywhere in the line rejects it */
+    const char z1[] = "V5 T5\0garbage\n", z2[] = "V5 T5\0\n", z3[] = "V5\0 T5\n";
+    const char *zs[] = { z1, z2, z3 };
+    const unsigned zn[] = { sizeof z1 - 1, sizeof z2 - 1, sizeof z3 - 1 };
+    for (unsigned i = 0; i < 3; i++) {
+      int r = 0;
+      for (unsigned k = 0; k < zn[i]; k++) { int x = cmd_feed(&q, zs[i][k]); if (x) r = x; }
+      assert(r == -1);
+    }
+    assert(feed(&q, "V-0 T0\n") == 1 && q.v == 0);   /* still accepted: -?digits */
+  }
   printf("test_cmd: all checks passed\n");
   return 0;
 }
