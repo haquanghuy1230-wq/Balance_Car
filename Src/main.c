@@ -833,12 +833,14 @@ static void MX_GPIO_Init(void)
 /* USER CODE BEGIN 4 */
 /* USART1 RX (not enabled in CubeMX, so no generated handler): one byte per interrupt into
    cmd_rx. Reading SR then DR also clears an overrun. A full ring drops the new byte (rx_drop)
-   and the line it belonged to is rejected by the parser (cmd_bad), never spliced. */
+   and the line it belonged to is rejected by the parser (cmd_bad), never spliced. A byte with
+   a framing, noise or overrun error is stored as 0, so its line is rejected too. */
 void USART1_IRQHandler(void)
 {
   uint32_t sr = USART1->SR;
   uint8_t d = (uint8_t)USART1->DR;
-  if ((sr & USART_SR_RXNE) && !cmd_rx_put(&cmd_rx, d)) rx_drop++;
+  int err = (sr & (USART_SR_FE | USART_SR_NE | USART_SR_ORE)) != 0;  /* ORE: a byte was lost */
+  if ((sr & USART_SR_RXNE) && !cmd_rx_put(&cmd_rx, d, err)) rx_drop++;
 }
 
 /* printf -> USART1 (PB6 TX). Called by _write() in syscalls.c. */

@@ -22,8 +22,9 @@ typedef struct {
 } cmd_rx_t;
 
 /* Full ring: the new byte is dropped (returns 0). The next stored byte is replaced by 0, which
-   the parser never accepts, so the line that lost bytes is rejected instead of spliced. */
-int cmd_rx_put(cmd_rx_t *r, uint8_t c);
+   the parser never accepts, so the line that lost bytes is rejected instead of spliced.
+   err != 0 (UART framing/noise/overrun on this byte) stores 0 too: the whole line is rejected. */
+int cmd_rx_put(cmd_rx_t *r, uint8_t c, int err);
 int cmd_rx_get(cmd_rx_t *r, uint8_t *c);  /* 1 = got a byte */
 
 /* Feed one received char. Returns 1 when it completes a valid line (then p->v, p->t are set),

@@ -13,7 +13,7 @@ static int feed(cmd_parser_t *p, const char *s)
 
 static void put_str(cmd_rx_t *rx, const char *s)
 {
-  while (*s) cmd_rx_put(rx, (uint8_t)*s++);
+  while (*s) cmd_rx_put(rx, (uint8_t)*s++, 0);
 }
 
 int main(void)
@@ -43,7 +43,7 @@ int main(void)
     put_str(&rx, "V-5");
     while (cmd_rx_get(&rx, &c)) cmd_feed(&q, (char)c);
     int dropped = 0;
-    for (int i = 0; i < CMD_RX_SIZE; i++) dropped += !cmd_rx_put(&rx, 'x');
+    for (int i = 0; i < CMD_RX_SIZE; i++) dropped += !cmd_rx_put(&rx, 'x', 0);
     assert(dropped > 0);   /* ring holds CMD_RX_SIZE - 1 bytes */
     put_str(&rx, "0 T-20\n");
     while (cmd_rx_get(&rx, &c))
@@ -53,6 +53,21 @@ int main(void)
       if ((r = cmd_feed(&q, (char)c)) == 1 && q.v == -50) bad_valid = 1;
     assert(!bad_valid);
     assert(q.v == 8 && q.t == 8);
+  }
+  /* UART error (review 2): a byte flagged FE/NE/ORE ('7' received for '2') rejects its line */
+  {
+    cmd_rx_t rx = {0};
+    cmd_parser_t q = {0};
+    uint8_t c;
+    int r = 0;
+    put_str(&rx, "V");
+    cmd_rx_put(&rx, '7', 1);
+    put_str(&rx, "0 T0\n");
+    while (cmd_rx_get(&rx, &c)) { int k = cmd_feed(&q, (char)c); if (k) r = k; }
+    assert(r == -1);
+    put_str(&rx, "V20 T0\n");    /* next clean line parses */
+    while (cmd_rx_get(&rx, &c)) { int k = cmd_feed(&q, (char)c); if (k) r = k; }
+    assert(r == 1 && q.v == 20);
   }
   printf("test_cmd: all checks passed\n");
   return 0;
