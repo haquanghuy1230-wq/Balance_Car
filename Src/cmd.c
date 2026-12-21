@@ -51,7 +51,11 @@ int cmd_rx_put(cmd_rx_t *r, uint8_t c, int err)
 int cmd_rx_get(cmd_rx_t *r, uint8_t *c)
 {
   if (r->tail == r->head) return 0;
+  /* compiler barriers: buf is not volatile, so keep its read after the head check
+     and before tail hands the slot back to the ISR (single core, no DMB needed) */
+  __asm volatile("" ::: "memory");
   *c = r->buf[r->tail];
+  __asm volatile("" ::: "memory");
   r->tail = (r->tail + 1) & (CMD_RX_SIZE - 1);
   return 1;
 }
