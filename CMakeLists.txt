@@ -49,6 +49,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Src/encoder.c
     Src/motor.c
     Src/balance.c
+    Src/cmd.c
 )
 
 # Add include paths

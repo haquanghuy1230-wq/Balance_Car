@@ -27,6 +27,7 @@
 #include "encoder.h"
 #include "motor.h"
 #include "balance.h"
+#include "cmd.h"
 
 /* USER CODE END Includes */
 
@@ -164,6 +165,16 @@ static uint8_t log_was_armed;
 volatile uint32_t log_w;           /* samples written since the command (ring write count) */
 volatile uint32_t log_trig;        /* log_w at the trigger */
 static uint32_t log_stop_at;
+
+/* Drive commands from the ESP32 (USART1 RX, PB7): "V<speed> T<turn>\n", -100..100.
+   Only parsed and exposed for now, not used by the controller. Read over SWD:
+   cmd_v / cmd_t = last command, 0 after CMD_TIMEOUT_MS without one; cmd_count / cmd_bad =
+   valid / rejected lines (cmd_bad rising = wiring, baud rate or noise). */
+#define CMD_TIMEOUT_MS 500
+volatile int32_t cmd_v, cmd_t;
+volatile uint32_t cmd_count, cmd_bad;
+static cmd_rx_t cmd_rx;              /* filled by USART1_IRQHandler, drained by the main loop */
+static cmd_parser_t cmd_p;
 
 /* USER CODE END PV */
 
@@ -322,6 +333,11 @@ int main(void)
   IWDG->RLR = IWDG_RELOAD;
   while (IWDG->SR) {}                     /* wait until the new values are taken */
   IWDG->KR = 0xAAAA;                      /* refresh */
+
+  __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);  /* command bytes -> rx_ring */
+  HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(USART1_IRQn);
+  uint32_t t_cmd = HAL_GetTick();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -332,6 +348,13 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     uint32_t now = HAL_GetTick();
+    uint8_t rx_c;
+    while (cmd_rx_get(&cmd_rx, &rx_c)) {
+      int r = cmd_feed(&cmd_p, (char)rx_c);
+      if (r > 0) { cmd_v = cmd_p.v; cmd_t = cmd_p.t; cmd_count++; t_cmd = now; }
+      else if (r < 0) cmd_bad++;
+    }
+    if (now - t_cmd > CMD_TIMEOUT_MS) cmd_v = cmd_t = 0;  /* link lost: stop */
     if (now - t_led >= LED_PERIOD_MS) {
       t_led += LED_PERIOD_MS;
       HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
@@ -807,6 +830,15 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+/* USART1 RX (not enabled in CubeMX, so no generated handler): one byte per interrupt into
+   cmd_rx. Reading SR then DR also clears an overrun. */
+void USART1_IRQHandler(void)
+{
+  uint32_t sr = USART1->SR;
+  uint8_t d = (uint8_t)USART1->DR;
+  if (sr & USART_SR_RXNE) cmd_rx_put(&cmd_rx, d);
+}
+
 /* printf -> USART1 (PB6 TX). Called by _write() in syscalls.c. */
 int __io_putchar(int ch)
 {

@@ -396,6 +396,11 @@ void HAL_UART_MspInit(UART_HandleTypeDef* huart)
     __HAL_AFIO_REMAP_USART1_ENABLE();
 
     /* USER CODE BEGIN USART1_MspInit 1 */
+    /* RX idles high: pull-up so an unconnected PB7 does not receive noise as commands */
+    GPIO_InitStruct.Pin = GPIO_PIN_7;
+    GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+    GPIO_InitStruct.Pull = GPIO_PULLUP;
+    HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
     /* USER CODE END USART1_MspInit 1 */
 
