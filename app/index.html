@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Balance Car</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; text-align: center;
+         background: #111; color: #eee; touch-action: none; user-select: none; }
+  button { font-size: 18px; padding: 12px 24px; border-radius: 8px; border: 0; }
+  #status { margin: 12px 0; }
+  #pad { display: grid; grid-template-columns: repeat(3, 90px); grid-template-rows: repeat(3, 90px);
+         gap: 8px; justify-content: center; margin: 24px auto; }
+  #pad button { font-size: 36px; background: #4a90d9; color: #fff; padding: 0; }
+  #pad button:active { background: #2c6cb0; }
+  #vals { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<h2>Balance Car</h2>
+<button id="conn">Kết nối</button>
+<div id="status">Chưa kết nối</div>
+<div id="pad">
+  <button data-v="100" data-t="0" style="grid-area: 1 / 2" aria-label="Tới">▲</button>
+  <button data-v="0" data-t="-100" style="grid-area: 2 / 1" aria-label="Rẽ trái">◀</button>
+  <button data-v="0" data-t="100" style="grid-area: 2 / 3" aria-label="Rẽ phải">▶</button>
+  <button data-v="-100" data-t="0" style="grid-area: 3 / 2" aria-label="Lùi">▼</button>
+</div>
+<div id="vals">V 0 · T 0</div>
+<script>
+// Nordic UART service on the ESP32 (esp32/src/main.cpp). Sends "V<speed> T<turn>\n", -100..100,
+// every 100 ms while connected; the ESP32 stops the car if commands stop for 500 ms.
+const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+let rx = null, v = 0, t = 0, busy = false;
+const $ = id => document.getElementById(id);
+
+$('conn').onclick = async () => {
+  if (!navigator.bluetooth) { $('status').textContent = 'Trình duyệt không hỗ trợ Web Bluetooth (dùng Chrome trên Android hoặc máy tính)'; return; }
+  try {
+    const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE] }] });
+    dev.addEventListener('gattserverdisconnected', () => { rx = null; $('status').textContent = 'Mất kết nối'; });
+    const gatt = await dev.gatt.connect();
+    rx = await (await gatt.getPrimaryService(SERVICE)).getCharacteristic(RX);
+    $('status').textContent = 'Đã kết nối: ' + dev.name;
+  } catch (e) { $('status').textContent = 'Lỗi: ' + e.message; }
+};
+
+// hold a button to drive, release -> 0, 0
+for (const b of document.querySelectorAll('#pad button')) {
+  b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); v = +b.dataset.v; t = +b.dataset.t; });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => { v = t = 0; });
+}
+
+setInterval(async () => {
+  $('vals').textContent = `V ${v} · T ${t}`;
+  if (!rx || busy) return;
+  busy = true;                               // one GATT write at a time
+  try { await rx.writeValueWithoutResponse(new TextEncoder().encode(`V${v} T${t}\n`)); }
+  catch (e) { $('status').textContent = 'Lỗi gửi: ' + e.message; }
+  busy = false;
+}, 100);
+</script>
+</body>
+</html>
