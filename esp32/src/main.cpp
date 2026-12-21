@@ -1,7 +1,9 @@
 // BLE -> UART bridge for the balance car.
 // Phone writes "V<speed> T<turn>\n" (each -100..100) to the Nordic UART RX characteristic
 // about every 100 ms. Each valid command is re-formatted (clamped) and sent to the STM32 on
-// UART2 (GPIO17 TX -> STM32 PB7, GPIO16 RX <- STM32 PB6, 115200) and echoed on USB.
+// UART0 (TX0/GPIO1 -> STM32 PB7, RX0/GPIO3 <- STM32 PB6, 115200), the same UART as USB.
+// Print nothing else on Serial: every byte reaches the STM32 (it rejects the ROM boot log).
+// Flashing over USB: unplug VIN first, and the PB6 wire if the upload fails.
 // No command for CMD_TIMEOUT_MS or a disconnect -> "V0 T0" once, so the car stops.
 #include <Arduino.h>
 #include <BLEDevice.h>
@@ -30,7 +32,6 @@ static void send_cmd(int v, int t)
 {
   char line[24];
   snprintf(line, sizeof line, "V%d T%d\n", v, t);
-  Serial2.print(line);
   Serial.print(line);
 }
 
@@ -55,7 +56,6 @@ class RxCb : public BLECharacteristicCallbacks {
 void setup()
 {
   Serial.begin(115200);
-  Serial2.begin(115200, SERIAL_8N1, 16, 17);
   pinMode(LED_PIN, OUTPUT);
 
   int v, t;  // self-check of the parser
@@ -73,7 +73,6 @@ void setup()
   svc->start();
   server->getAdvertising()->addServiceUUID(SERVICE_UUID);
   server->getAdvertising()->start();
-  Serial.println("# BalanceCar BLE ready");
 }
 
 void loop()
