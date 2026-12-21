@@ -26,10 +26,14 @@ int cmd_feed(cmd_parser_t *p, char c)
   return 1;
 }
 
-void cmd_rx_put(cmd_rx_t *r, uint8_t c)
+int cmd_rx_put(cmd_rx_t *r, uint8_t c)
 {
-  r->buf[r->head] = c;
-  r->head = (r->head + 1) & (CMD_RX_SIZE - 1);
+  uint16_t next = (r->head + 1) & (CMD_RX_SIZE - 1);
+  if (next == r->tail) { r->lost = 1; return 0; }
+  r->buf[r->head] = r->lost ? 0 : c;
+  r->lost = 0;
+  r->head = next;
+  return 1;
 }
 
 int cmd_rx_get(cmd_rx_t *r, uint8_t *c)

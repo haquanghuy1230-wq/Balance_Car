@@ -173,6 +173,7 @@ static uint32_t log_stop_at;
 #define CMD_TIMEOUT_MS 500
 volatile int32_t cmd_v, cmd_t;
 volatile uint32_t cmd_count, cmd_bad;
+volatile uint32_t rx_drop;           /* bytes dropped because the ring was full */
 static cmd_rx_t cmd_rx;              /* filled by USART1_IRQHandler, drained by the main loop */
 static cmd_parser_t cmd_p;
 
@@ -831,12 +832,13 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 /* USART1 RX (not enabled in CubeMX, so no generated handler): one byte per interrupt into
-   cmd_rx. Reading SR then DR also clears an overrun. */
+   cmd_rx. Reading SR then DR also clears an overrun. A full ring drops the new byte (rx_drop)
+   and the line it belonged to is rejected by the parser (cmd_bad), never spliced. */
 void USART1_IRQHandler(void)
 {
   uint32_t sr = USART1->SR;
   uint8_t d = (uint8_t)USART1->DR;
-  if (sr & USART_SR_RXNE) cmd_rx_put(&cmd_rx, d);
+  if ((sr & USART_SR_RXNE) && !cmd_rx_put(&cmd_rx, d)) rx_drop++;
 }
 
 /* printf -> USART1 (PB6 TX). Called by _write() in syscalls.c. */

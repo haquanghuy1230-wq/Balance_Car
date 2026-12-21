@@ -102,7 +102,7 @@ gcc -std=c11 -Wall -Wextra -I Inc test/test_cmd.c Src/cmd.c -o build/test_cmd &&
      | `bal_p` | Tham số `bal_params_t` (kp, kd, setpoint, kv, ki, kff, deadband…), sửa được lúc đang chạy. Sau reset, các tham số về lại giá trị mặc định trong `main.c` |
      | `test_left`, `test_right`, `test_ms` | Chạy thử động cơ có hẹn giờ. Chỉ chạy khi xe đang disarm |
      | `log_start` | Bộ ghi log 1000 mẫu × 5 ms (5 s, 16 byte/mẫu: pitch, acc_pitch, rate_f, speed, travel, duty, encoder, trạng thái + lý do trip, stall_count) vào `log_buf`: 1 = ghi ngay; 2 = ghi khi lệch quá 6°; 3 = giữ 5 s cuối của một lượt arm. Đọc bằng `log_read.sh read NAME` (giải mã: `research_notes/tuning-report/log16.py`). Ghi xong thì `log_mode` = 0 |
-     | `cmd_v`, `cmd_t`, `cmd_count`, `cmd_bad` | Lệnh lái từ ESP32 qua USART1 RX (PB7), dạng `V<tốc độ> T<rẽ>`, -100..100. Về 0 nếu quá 500 ms không có lệnh. Hiện mới đọc lệnh, chưa đưa vào bộ điều khiển |
+     | `cmd_v`, `cmd_t`, `cmd_count`, `cmd_bad`, `rx_drop` | Lệnh lái từ ESP32 qua USART1 RX (PB7), dạng `V<tốc độ> T<rẽ>`, -100..100. Về 0 nếu quá 500 ms không có lệnh. `rx_drop` = số byte bị bỏ vì vòng đệm đầy. Hiện mới đọc lệnh, chưa đưa vào bộ điều khiển |
      | `pitch_deg`, `rate_dps`, `reset_flags`, `loop_cycles_max` | Dữ liệu để theo dõi và chẩn đoán |
 4. **Tham số mặc định** (đã chỉnh trên sàn ngày 2026-12-06): kp 150, kd 12, setpoint 3.2°, deadband 100, kv = ki = kff = 0 (chỉ PD), duty tối đa 2160/3600 (60 %).
 

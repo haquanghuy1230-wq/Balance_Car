@@ -11,6 +11,11 @@ static int feed(cmd_parser_t *p, const char *s)
   return r;
 }
 
+static void put_str(cmd_rx_t *rx, const char *s)
+{
+  while (*s) cmd_rx_put(rx, (uint8_t)*s++);
+}
+
 int main(void)
 {
   cmd_parser_t p = {0};
@@ -28,6 +33,27 @@ int main(void)
   assert(feed(&p, "V7 T-7\n") == 1 && p.v == 7 && p.t == -7);
   /* a line split across calls (bytes arrive one at a time) */
   assert(feed(&p, "V3") == 0 && feed(&p, "3 T4\n") == 1 && p.v == 33 && p.t == 4);
+  /* ring overflow (review 1): the main loop drained "V-5", then stalled while a full ring's
+     worth of bytes and "0 T-20\n" arrived. The lapped ring must not splice them into V-50 T-20. */
+  {
+    cmd_rx_t rx = {0};
+    cmd_parser_t q = {0};
+    uint8_t c;
+    int bad_valid = 0, r;
+    put_str(&rx, "V-5");
+    while (cmd_rx_get(&rx, &c)) cmd_feed(&q, (char)c);
+    int dropped = 0;
+    for (int i = 0; i < CMD_RX_SIZE; i++) dropped += !cmd_rx_put(&rx, 'x');
+    assert(dropped > 0);   /* ring holds CMD_RX_SIZE - 1 bytes */
+    put_str(&rx, "0 T-20\n");
+    while (cmd_rx_get(&rx, &c))
+      if (cmd_feed(&q, (char)c) == 1 && q.v == -50) bad_valid = 1;
+    put_str(&rx, "V7 T7\nV8 T8\n");  /* the link recovers: a later line parses again */
+    while (cmd_rx_get(&rx, &c))
+      if ((r = cmd_feed(&q, (char)c)) == 1 && q.v == -50) bad_valid = 1;
+    assert(!bad_valid);
+    assert(q.v == 8 && q.t == 8);
+  }
   printf("test_cmd: all checks passed\n");
   return 0;
 }
