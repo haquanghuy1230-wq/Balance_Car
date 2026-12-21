@@ -128,7 +128,9 @@ volatile bal_params_t bal_p = { .kp = 200, .kd = 16, .setpoint_deg = -0.58f,
                                    rate 25 Hz IIR; speed tau ~20 ms (0.05 added lag in the 1-2 s swing band) */
                                 .rate_alpha = 0.44f, .speed_alpha = 0.2f,
                                 /* soft deadband below |u| = 100: fewer duty jumps (runs 69-73); 0 = old full step */
-                                .db_ramp = 100 };
+                                .db_ramp = 100,
+                                /* app speed target ramp: 0 -> 800 counts/s in 0.5 s, same when released */
+                                .v_slew = 1600 };
 bal_t bal = { .state = BAL_DISARMED };
 
 /* 5 s ring logger at the control rate, commanded over SWD with log_start:
@@ -166,12 +168,18 @@ volatile uint32_t log_w;           /* samples written since the command (ring wr
 volatile uint32_t log_trig;        /* log_w at the trigger */
 static uint32_t log_stop_at;
 
-/* Drive commands from the ESP32 (USART1 RX, PB7): "V<speed> T<turn>\n", -100..100.
-   Only parsed and exposed for now, not used by the controller. Read over SWD:
+/* Drive commands from the ESP32 (USART1 RX, PB7): "V<speed> T<turn>\n", -100..100. Read over SWD:
    cmd_v / cmd_t = last command, 0 after CMD_TIMEOUT_MS without one; cmd_count / cmd_bad =
-   valid / rejected lines (cmd_bad rising = wiring, baud rate or noise). */
+   valid / rejected lines (cmd_bad rising = wiring, baud rate or noise).
+   While balancing: speed target = cmd_v * cmd_v_max / 100 counts/s (ramped by bal_p.v_slew),
+   turn = cmd_t * cmd_t_max / 100 duty, added + to the left wheel and - to the right one
+   (balance_turn). cmd_t > 0 (app button right) -> left wheel faster -> the car should turn
+   right, seen from behind (front = ST-Link side). Not yet checked on the car. motor_set()
+   applies each motor's sign (right motor is -1), so +duty = forward on both wheels. */
 #define CMD_TIMEOUT_MS 500
 volatile int32_t cmd_v, cmd_t;
+volatile int32_t cmd_v_max = 800;    /* counts/s at V100 (~8 cm/s, 1 cm ~ 100 counts) */
+volatile int32_t cmd_t_max = 300;    /* duty per wheel at T100 (~10 %) */
 volatile uint32_t cmd_count, cmd_bad;
 volatile uint32_t rx_drop;           /* bytes dropped because the ring was full */
 static cmd_rx_t cmd_rx;              /* filled by USART1_IRQHandler, drained by the main loop */
@@ -395,12 +403,16 @@ int main(void)
       /* gate only the DISARMED -> ARMED step; an armed or tripped state is not affected */
       int arm_ok = bal.state != BAL_DISARMED || fabsf(pitch - acc_pitch_deg) < ARM_ACC_AGREE_DEG;
       int32_t duty = balance_step(&bal, &p, pitch, rate_dps, wheel_counts,
-                                  enc_left.delta + enc_right.delta, bal_arm != 0 && arm_ok, sensor_ok, 0);
+                                  enc_left.delta + enc_right.delta, bal_arm != 0 && arm_ok, sensor_ok,
+                                  (float)cmd_v * (float)cmd_v_max / 100.0f);
       int32_t applied = 0;
       if (bal_arm) {
         test_ms = 0;
-        applied = motor_set(&mot_left, duty);  /* logged after the MOTOR_DUTY_MAX clamp */
-        motor_set(&mot_right, duty);
+        int32_t left, right;  /* turn only while ARMED: a disarmed or tripped car never moves */
+        int32_t turn = bal.state == BAL_ARMED ? cmd_t * cmd_t_max / 100 : 0;
+        balance_turn(duty, turn, p.duty_limit, &left, &right);
+        applied = motor_set(&mot_left, left);  /* logged after the MOTOR_DUTY_MAX clamp */
+        motor_set(&mot_right, right);
       } else if (test_ms > 0) {
         test_ms -= LOOP_PERIOD_MS;
         applied = motor_set(&mot_left, test_left);
