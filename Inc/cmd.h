@@ -20,6 +20,7 @@ typedef struct {
   volatile uint16_t tail;  /* written only by cmd_rx_get */
   uint8_t lost;            /* bytes were dropped since the last stored byte */
 } cmd_rx_t;
+_Static_assert((CMD_RX_SIZE & (CMD_RX_SIZE - 1)) == 0, "CMD_RX_SIZE must be a power of 2: indices wrap with & (CMD_RX_SIZE - 1)");
 
 /* Full ring: the new byte is dropped (returns 0). The next stored byte is replaced by 0, which
    the parser never accepts, so the line that lost bytes is rejected instead of spliced.
