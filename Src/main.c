@@ -335,7 +335,10 @@ int main(void)
   while (IWDG->SR) {}                     /* wait until the new values are taken */
   IWDG->KR = 0xAAAA;                      /* refresh */
 
-  __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);  /* command bytes -> rx_ring */
+  /* the receiver ran during the ~3 s calibration: drop the stale byte and its ORE/FE flags */
+  (void)USART1->SR;
+  (void)USART1->DR;
+  __HAL_UART_ENABLE_IT(&huart1, UART_IT_RXNE);  /* command bytes -> cmd_rx */
   HAL_NVIC_SetPriority(USART1_IRQn, 5, 0);
   HAL_NVIC_EnableIRQ(USART1_IRQn);
   uint32_t t_cmd = HAL_GetTick();
