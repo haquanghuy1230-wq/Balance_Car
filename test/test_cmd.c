@@ -2,6 +2,7 @@
      gcc -std=c11 -Wall -Wextra -I Inc test/test_cmd.c Src/cmd.c -o build/test_cmd && build/test_cmd */
 #include <assert.h>
 #include <stdio.h>
+#include <string.h>
 #include "cmd.h"
 
 static int feed(cmd_parser_t *p, const char *s)
@@ -101,6 +102,20 @@ int main(void)
     put_str(&rx, "4 T4\n");
     while (cmd_rx_get(&rx, &c)) { int k = cmd_feed(&q, (char)c); if (k) r = k; }
     assert(r == -1 && q.v != 14);
+  }
+  /* line length boundary: 24 bytes (sizeof buf) parse, 25+ are rejected, not truncated */
+  {
+    cmd_parser_t q = {0};
+    char line[64] = "V1 T";
+    memset(line + 4, '1', 20);
+    strcpy(line + 24, "\n");
+    assert(feed(&q, line) == 1 && q.v == 1 && q.t == 100);
+    memset(line + 4, '1', 21);
+    strcpy(line + 25, "\n");
+    assert(feed(&q, line) == -1);
+    memset(line + 4, '1', 40);
+    strcpy(line + 44, "\n");
+    assert(feed(&q, line) == -1);
   }
   printf("test_cmd: all checks passed\n");
   return 0;
