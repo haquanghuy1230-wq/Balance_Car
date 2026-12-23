@@ -161,7 +161,10 @@ _Static_assert(sizeof(log_rec_t) == 16, "log record layout is read by the PC scr
 #define LOG_N    1000
 #define LOG_POST 20   /* 100 ms after the end of the run */
 log_rec_t log_buf[LOG_N];
-volatile int32_t log_start;        /* command, cleared by the firmware */
+/* 3 at boot: the first armed run after every reset is logged without SWD, so unplugging the
+   ST-Link (which once reset the board) no longer loses the run. It stays until the next
+   log_start command or reset; later runs are not logged unless log_start is written again. */
+volatile int32_t log_start = 3;    /* command, cleared by the firmware */
 volatile uint32_t log_mode;        /* 0 idle/done, 1 recording, 2 waiting for trigger, 3 waiting for run end */
 static uint8_t log_was_armed;
 volatile uint32_t log_w;           /* samples written since the command (ring write count) */
