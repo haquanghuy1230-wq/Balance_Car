@@ -3,30 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#eef3fb">
 <title>Balance Car</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; text-align: center;
-         background: #111; color: #eee; touch-action: none; user-select: none; }
-  button { font-size: 18px; padding: 12px 24px; border-radius: 8px; border: 0; }
-  #status { margin: 12px 0; }
-  #pad { display: grid; grid-template-columns: repeat(3, 90px); grid-template-rows: repeat(3, 90px);
-         gap: 8px; justify-content: center; margin: 24px auto; }
-  #pad button { font-size: 36px; background: #4a90d9; color: #fff; padding: 0; }
-  #pad button:active { background: #2c6cb0; }
-  #vals { font-variant-numeric: tabular-nums; }
+  :root { --blue: #2f7cf6; --blue-dark: #1f5fc9; --ink: #1c2a3a; --muted: #6b7a8c;
+          --ok: #1f9d55; --bad: #d64545; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0;
+         min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px;
+         background: linear-gradient(160deg, #f7faff 0%, #e4ecf8 100%); color: var(--ink);
+         touch-action: none; user-select: none; -webkit-user-select: none; }
+  .card { width: 100%; max-width: 360px; background: #fff; border-radius: 24px; padding: 24px 20px 28px;
+          box-shadow: 0 10px 30px rgba(28, 42, 58, .10); text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: .3px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+  #conn { font-size: 17px; font-weight: 600; padding: 12px 28px; border: 0; border-radius: 999px;
+          background: var(--blue); color: #fff; box-shadow: 0 4px 12px rgba(47, 124, 246, .35); }
+  #conn:active { background: var(--blue-dark); }
+  #status { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 6px 14px;
+            border-radius: 999px; font-size: 14px; background: #f0f3f7; color: var(--muted); }
+  #status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #b5bfcc; }
+  #status.ok { background: #e6f6ed; color: var(--ok); }
+  #status.ok::before { background: var(--ok); }
+  #status.bad { background: #fdecec; color: var(--bad); }
+  #status.bad::before { background: var(--bad); }
+  #pad { display: grid; grid-template-columns: repeat(3, 88px); grid-template-rows: repeat(3, 88px);
+         gap: 12px; justify-content: center; margin: 26px auto 18px; }
+  #pad button { font-size: 34px; border: 0; border-radius: 22px; padding: 0; color: #fff;
+                background: linear-gradient(180deg, #4b93ff, var(--blue));
+                box-shadow: 0 6px 14px rgba(47, 124, 246, .30); transition: transform .06s; }
+  #pad button:active { background: var(--blue-dark); transform: scale(.94); box-shadow: none; }
+  #center { grid-area: 2 / 2; border-radius: 50%; margin: 14px; background: #f0f3f7;
+            border: 2px dashed #cfd8e3; }
+  #vals { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--muted); }
+  #vals b { color: var(--ink); }
 </style>
 </head>
 <body>
-<h2>Balance Car</h2>
-<button id="conn">Kết nối</button>
-<div id="status">Chưa kết nối</div>
-<div id="pad">
-  <button data-v="100" data-t="0" style="grid-area: 1 / 2" aria-label="Tới">▲</button>
-  <button data-v="0" data-t="-100" style="grid-area: 2 / 1" aria-label="Rẽ trái">◀</button>
-  <button data-v="0" data-t="100" style="grid-area: 2 / 3" aria-label="Rẽ phải">▶</button>
-  <button data-v="-100" data-t="0" style="grid-area: 3 / 2" aria-label="Lùi">▼</button>
-</div>
-<div id="vals">V 0 · T 0</div>
+<main class="card">
+  <h1>Balance Car</h1>
+  <p class="sub">Giữ nút để chạy, thả ra để dừng</p>
+  <button id="conn">Kết nối</button><br>
+  <div id="status">Chưa kết nối</div>
+  <div id="pad">
+    <button data-v="100" data-t="0" style="grid-area: 1 / 2" aria-label="Tới">▲</button>
+    <button data-v="0" data-t="-100" style="grid-area: 2 / 1" aria-label="Rẽ trái">◀</button>
+    <div id="center" aria-hidden="true"></div>
+    <button data-v="0" data-t="100" style="grid-area: 2 / 3" aria-label="Rẽ phải">▶</button>
+    <button data-v="-100" data-t="0" style="grid-area: 3 / 2" aria-label="Lùi">▼</button>
+  </div>
+  <div id="vals">V <b>0</b> · T <b>0</b></div>
+</main>
 <script>
 // Nordic UART service on the ESP32 (esp32/src/main.cpp). Sends "V<speed> T<turn>\n", -100..100,
 // every 100 ms while connected; the ESP32 stops the car if commands stop for 500 ms.
@@ -34,16 +61,17 @@ const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const RX = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
 let rx = null, v = 0, t = 0, busy = false;
 const $ = id => document.getElementById(id);
+const status = (text, cls = '') => { $('status').textContent = text; $('status').className = cls; };
 
 $('conn').onclick = async () => {
-  if (!navigator.bluetooth) { $('status').textContent = 'Trình duyệt không hỗ trợ Web Bluetooth (dùng Chrome trên Android hoặc máy tính)'; return; }
+  if (!navigator.bluetooth) { status('Trình duyệt không hỗ trợ Web Bluetooth (dùng Chrome trên Android hoặc máy tính)', 'bad'); return; }
   try {
     const dev = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE] }] });
-    dev.addEventListener('gattserverdisconnected', () => { rx = null; $('status').textContent = 'Mất kết nối'; });
+    dev.addEventListener('gattserverdisconnected', () => { rx = null; status('Mất kết nối', 'bad'); });
     const gatt = await dev.gatt.connect();
     rx = await (await gatt.getPrimaryService(SERVICE)).getCharacteristic(RX);
-    $('status').textContent = 'Đã kết nối: ' + dev.name;
-  } catch (e) { $('status').textContent = 'Lỗi: ' + e.message; }
+    status('Đã kết nối: ' + dev.name, 'ok');
+  } catch (e) { status('Lỗi: ' + e.message, 'bad'); }
 };
 
 // hold a button to drive, release -> 0, 0
@@ -53,11 +81,11 @@ for (const b of document.querySelectorAll('#pad button')) {
 }
 
 setInterval(async () => {
-  $('vals').textContent = `V ${v} · T ${t}`;
+  $('vals').innerHTML = `V <b>${v}</b> · T <b>${t}</b>`;
   if (!rx || busy) return;
   busy = true;                               // one GATT write at a time
   try { await rx.writeValueWithoutResponse(new TextEncoder().encode(`V${v} T${t}\n`)); }
-  catch (e) { $('status').textContent = 'Lỗi gửi: ' + e.message; }
+  catch (e) { status('Lỗi gửi: ' + e.message, 'bad'); }
   busy = false;
 }, 100);
 </script>
