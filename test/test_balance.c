@@ -156,11 +156,20 @@ int main(void)
   float want = 100 * (0 - sp) + 0.5f * k.speed;   /* -80 + 200 = 120 */
   assert(dk >= (int32_t)want - 1 && dk <= (int32_t)want + 1);
 
-  /* ki integrates (speed - v_ref): cruising at the target speed does not build up travel */
-  bal_params_t T = P; T.ki = 0.001f; T.v_slew = 1600;
+  /* driving with the wheels held still (car blocked): nothing winds up, and releasing the
+     button does not make the car lunge to catch up */
+  bal_params_t T = P; T.kv = 0.002f; T.ki = 0.001f; T.v_slew = 1600;
   bal_t tr = { .state = BAL_ARMED };
-  for (int i = 0; i < 400; i++) balance_step(&tr, &T, 1, 0, W, 8, 1, 1, 800);  /* 800 counts/s, 2 s */
-  assert(tr.travel > 0 && tr.travel < 250);      /* only the ramp lag (~190), not 1600 counts */
+  for (int i = 0; i < 1000; i++) balance_step(&tr, &T, 1, 0, W, 0, 1, 1, 800);  /* 5 s, speed 0 */
+  assert(tr.travel == 0);
+  assert(fabsf(tr.sp_off_deg - 1.6f) < 1e-3f);  /* only kv * (0 - 800): lean forward 1.6 deg */
+  for (int i = 0; i < 200; i++) balance_step(&tr, &T, 1, 0, W, 0, 1, 1, 0);     /* released */
+  assert(tr.v_ref == 0 && tr.travel == 0 && tr.sp_off_deg == 0);
+  /* stopped: position hold integrates the speed again */
+  for (int i = 0; i < 100; i++) balance_step(&tr, &T, 1, 0, W, 4, 1, 1, 0);     /* 400 counts/s */
+  assert(tr.travel > 150 && tr.travel < 200);     /* ~0.5 s * 400, less the filter lag */
+  balance_step(&tr, &T, 1, 0, W, 4, 1, 1, 800);    /* a new command drops the old hold point */
+  assert(tr.travel == 0);
 
   /* turning: balance has priority, the wheel mean stays duty, no wheel exceeds duty_limit */
   int32_t L, Rw;

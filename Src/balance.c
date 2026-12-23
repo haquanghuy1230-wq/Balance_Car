@@ -71,7 +71,12 @@ int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rat
   float v = 0.5f * (float)wheel_delta / BAL_DT_S;
   b->speed += p->speed_alpha * (v - b->speed);
   float ev = b->speed - b->v_ref;
-  if (p->ki != 0.0f) {                 /* anti-windup: integral alone never exceeds the limit */
+  if (b->v_ref != 0.0f) {
+    /* driving: speed term only. Integrating against a moving reference wound up to the clamp
+       when the car was held back (ST-Link cable, 2026-12-23 drive1200 log): buttons then did
+       nothing and a release could lunge ~33 cm. Position hold restarts where v_ref reaches 0. */
+    b->travel = 0;
+  } else if (p->ki != 0.0f) {          /* anti-windup: integral alone never exceeds the limit */
     b->travel += ev * BAL_DT_S;
     b->travel = clampf(b->travel, p->sp_lim_deg / absf(p->ki));
   }

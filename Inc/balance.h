@@ -30,8 +30,9 @@ typedef struct {
   int32_t stall_duty;    /* |duty| at or above this ...                                */
   int32_t stall_counts;  /* ... with at most this many encoder counts per step (both wheels) */
   int32_t stall_steps;   /* ... for this many consecutive steps -> TRIPPED (motor stalled) */
-  /* speed loop (cascade): setpoint offset = -(kv * (speed - v_ref) + ki * integral of the same),
-     clamped to +-sp_lim_deg. Faster than v_ref -> target leans back -> the car brakes. */
+  /* speed loop (cascade): setpoint offset = -(kv * (speed - v_ref) + ki * travel), clamped to
+     +-sp_lim_deg. Faster than v_ref -> target leans back -> the car brakes. travel integrates
+     speed only while v_ref == 0 (position hold) and is held at 0 while driving. */
   float kv;              /* deg per (counts/s), speed = mean of both wheels, filtered */
   float ki;              /* deg per count of travel (0 = only hold speed at zero) */
   float sp_lim_deg;      /* max |setpoint offset| */
@@ -49,7 +50,7 @@ typedef struct {
   int32_t duty;          /* last output, + = drive both wheels forward */
   int32_t stall_count;
   float speed;           /* filtered wheel speed, counts/s, + = forward */
-  float travel;          /* integral of (speed - v_ref) since arming, counts */
+  float travel;          /* integral of speed since v_ref last reached 0 (0 while driving), counts */
   float sp_off_deg;      /* setpoint offset from the speed loop */
   float rate_f;          /* pitch rate low-passed (~25 Hz) for the D term, deg/s */
   float v_ref;           /* speed target after the v_slew ramp, counts/s; 0 unless ARMED (last: keeps offsets) */
@@ -60,7 +61,8 @@ typedef struct {
    wheel_delta: left + right signed counts in the last step, + = forward (speed loop).
    arm_request: 0/1 from the user; sensor_ok: 0 forces TRIPPED. Returns the duty to apply.
    v_target: wanted speed, counts/s, + = forward; v_ref ramps to it at v_slew while ARMED and
-   restarts from 0 on arming, disarm and trip. Only the kv/ki loop uses v_ref (kff uses speed).
+   restarts from 0 on arming, disarm and trip. Only the kv/ki loop uses v_ref (kff uses speed);
+   while v_ref != 0 the ki integral is held at 0, so a blocked car cannot wind it up.
    Arming and tripping use the plain setpoint, the PD uses setpoint + sp_off. */
 #define BAL_DT_S 0.005f
 int32_t balance_step(bal_t *b, const bal_params_t *p, float pitch_deg, float rate_dps,
