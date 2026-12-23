@@ -178,7 +178,7 @@ static uint32_t log_stop_at;
    applies each motor's sign (right motor is -1), so +duty = forward on both wheels. */
 #define CMD_TIMEOUT_MS 500
 volatile int32_t cmd_v, cmd_t;
-volatile int32_t cmd_v_max = 800;    /* counts/s at V100 (~8 cm/s, 1 cm ~ 100 counts) */
+volatile int32_t cmd_v_max = 1200;   /* counts/s at V100 (~12 cm/s, 1 cm ~ 100 counts); 800 was fine but slow */
 volatile int32_t cmd_t_max = 300;    /* duty per wheel at T100 (~10 %) */
 volatile uint32_t cmd_count, cmd_bad;
 volatile uint32_t rx_drop;           /* bytes dropped because the ring was full */
